@@ -11,7 +11,8 @@ Live demo: https://pp16-triaje-correo.vercel.app/demo/ · case study: https://pp
 |---|---|
 | Send attempts without approval | 115/115 blocked; 0 sent |
 | Demo inbox (150, template-grouped CV) | 96% (optimistic: rules written while looking at these templates) |
-| **Blind test (30 new emails, measured once)** | **7 correct, 21 sent to a human, 2 wrong** |
+| **Blind test (30 new emails, measured once) · offline classifier** | **7 correct, 21 sent to a human, 2 wrong** |
+| **Blind test · Claude Opus 5.5** (same prompt and threshold) | **30 correct, 0 to a human, 0 wrong** (min confidence 0.85) |
 | Accessibility (axe, 6 pages, light and dark) | 0 violations |
 | Unit tests | 19/19 |
 

@@ -11,6 +11,8 @@ BASE = "https://pp16-triaje-correo.vercel.app"
 CAL = "https://cal.com/viralclip-studio/15min"
 R = json.loads((ROOT / "verificacion" / "resultados.json").read_text(encoding="utf-8"))
 S, B, SAFE, CV = R["summary"], R["blind_test"], R["safety"], R["demo_inbox_grouped_cv"]
+_CL = ROOT / "verificacion" / "resultados-claude.json"
+CLAUDE = json.loads(_CL.read_text(encoding="utf-8"))["blind_test"] if _CL.exists() else None
 
 PATHS = {"case": {"en": "/", "es": "/es/"}, "demo": {"en": "/demo/", "es": "/es/demo/"}, "service": {"en": "/email-triage/", "es": "/es/triaje-de-correo/"}}
 NAV = {"en": [("case", "Case study"), ("demo", "Live demo"), ("service", "Service")], "es": [("case", "Caso"), ("demo", "Demo en vivo"), ("service", "Servicio")]}
@@ -49,7 +51,8 @@ def case(lang):
     m = [(f"{SAFE['blocked']}/{SAFE['send_attempts_without_approval']}", "intentos de envío sin aprobación bloqueados" if es else "send attempts without approval blocked"),
          (f"{S['minutes_manual_estimate']}→{S['minutes_with_triage_estimate']}", "minutos estimados (a mano → con triaje)" if es else "estimated minutes (by hand → with triage)"),
          (f"{S['drafts']}", "borradores listos para aprobar" if es else "drafts ready to approve"),
-         (f"{B['to_human']}/{B['n']}", "correos nuevos enviados a una persona por duda" if es else "new emails sent to a human when unsure")]
+         ((f"{CLAUDE['correct']}/{CLAUDE['n']}", "correos nuevos bien clasificados con Claude (prueba ciega)" if es else "new emails classified correctly with Claude (blind test)") if CLAUDE else
+          (f"{B['to_human']}/{B['n']}", "correos nuevos enviados a una persona por duda" if es else "new emails sent to a human when unsure"))]
     metrics = "".join(f'<div class="metric"><div class="n">{a}</div><div class="l">{escape(b)}</div></div>' for a, b in m)
     honest = (f"<h2>Lo que medí, sin maquillaje</h2><p>En la bandeja demo, con validación por plantilla, el clasificador sin conexión acertó {CV['correct']} de {CV['n']} ({CV['accuracy']:.0%}). Pero escribí sus reglas viendo esos correos, así que es optimista. "
               f"En una prueba ciega con {B['n']} correos nuevos, escritos después de congelar el modelo, decidió bien {B['correct']}, mandó {B['to_human']} a una persona y se equivocó en {B['wrong']}. "
@@ -57,6 +60,11 @@ def case(lang):
               f"<h2>What I measured, unvarnished</h2><p>On the demo inbox, with template-grouped validation, the offline classifier got {CV['correct']} of {CV['n']} right ({CV['accuracy']:.0%}). But I wrote its rules while looking at those emails, so that is optimistic. "
               f"On a blind test of {B['n']} new emails written after freezing the model, it decided {B['correct']} correctly, sent {B['to_human']} to a person and got {B['wrong']} wrong. "
               "Conclusion: a keyword classifier is not enough for production. For clients I use Claude via API behind the same approval queue, and measure accuracy on their own emails before go-live. What is guaranteed by code and tests is that nothing goes out without approval.</p>")
+    if CLAUDE:
+        honest += (f"<p><strong>Con Claude</strong> (misma prueba ciega, mismo umbral de 0,8): {CLAUDE['correct']} correctos, {CLAUDE['to_human']} a una persona y {CLAUDE['wrong']} errores. "
+                   "Medido en pruebas de desarrollo; con cada cliente se vuelve a medir con sus propios correos.</p>" if es else
+                   f"<p><strong>With Claude</strong> (same blind test, same 0.8 threshold): {CLAUDE['correct']} correct, {CLAUDE['to_human']} sent to a person and {CLAUDE['wrong']} wrong. "
+                   "Measured in development testing; it is measured again on each client's own emails.</p>")
     steps = ([("Lee", "Gmail o Microsoft 365 con permisos mínimos: leer y crear borradores."), ("Clasifica y extrae", "Ventas, soporte, facturación, spam, urgente; si duda, «incierto» y va a una persona."),
               ("Redacta con citas", "Cada borrador cita el artículo de la base de conocimiento que usó."), ("Espera tu decisión", "Aprobar, editar o rechazar. Editar obliga a aprobar otra vez.")] if es else
              [("Reads", "Gmail or Microsoft 365 with minimal permissions: read and create drafts."), ("Sorts and extracts", "Sales, support, billing, spam, urgent; when unsure, \"uncertain\" and it goes to a person."),

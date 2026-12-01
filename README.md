@@ -19,12 +19,13 @@ Demo en vivo: https://pp16-triaje-correo.vercel.app/es/demo/ · caso: https://pp
 | Envío tras editar un borrador aprobado sin volver a aprobar | bloqueado |
 | Bandeja demo (150, validación por plantilla) | 144 correctos, 6 a una persona, 0 errores (96 %) — optimista: las reglas se escribieron viendo esas plantillas |
 | Conjunto de desarrollo (30) | 28/30 — contaminado: se usó para ampliar el léxico |
-| **Prueba ciega (30 correos nuevos, medida una vez)** | **7 correctos, 21 a una persona, 2 errores** |
+| **Prueba ciega (30 correos nuevos, medida una vez) · clasificador offline** | **7 correctos, 21 a una persona, 2 errores** |
+| **Prueba ciega · Claude Opus 5.5** (`scripts/eval_claude_code.py`, mismo prompt y umbral) | **30 correctos, 0 a persona, 0 errores** (confianza mínima 0,85) |
 | Tiempo estimado (supuestos publicados) | 375 → ~64 minutos |
 | Accesibilidad (axe, 6 páginas, claro y oscuro) | 0 violaciones |
 | Pruebas unitarias | 19/19 OK |
 
-**Lectura honesta:** el criterio de ≥ 90 % de clasificación **no se cumple** con el clasificador sin conexión en correos nuevos. Es prudente (manda a una persona lo que no entiende) pero no basta para producción. En clientes se usa `triage/llm.py` (Claude por API, salida estructurada, «incierto» si duda o se niega) y se mide con sus correos antes de activarlo. Lo que está garantizado es la cola: nada sale sin aprobación.
+**Lectura honesta:** el clasificador sin conexión **no cumple** el ≥ 90 % en correos nuevos; es prudente, pero no basta para producción. Con Claude Opus 5.5, la misma prueba ciega dio **30/30**. Matices: esos 30 correos los escribí yo y son claros (los reales son más ambiguos), y la medición se hizo en pruebas de desarrollo con Claude Code en modo sin interfaz (sin herramientas y desde una carpeta vacía, para que no pudiera leer las etiquetas). En clientes se usa `triage/llm.py` con la API oficial de Anthropic y se vuelve a medir con sus propios correos antes de activarlo. Lo que está garantizado siempre es la cola: nada sale sin aprobación.
 
 ## Arquitectura
 ```

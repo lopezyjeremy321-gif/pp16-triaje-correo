@@ -1,0 +1,287 @@
+{
+  "method": "Claude Code headless (claude -p), developer subscription, tests only",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "threshold": 0.8,
+  "seconds": 316.0,
+  "blind_test": {
+    "n": 30,
+    "correct": 30,
+    "to_human": 0,
+    "wrong": 0,
+    "accuracy": 1.0,
+    "precision_when_decided": 1.0
+  },
+  "rows": [
+    {
+      "lang": "es",
+      "label": "ventas",
+      "pred": "ventas",
+      "confidence": 0.93,
+      "reason": "A parent wants to rent a small, safe apartment for their son's next semester and asks what's included.",
+      "subject": "Apartamento para estudiantes",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "lang": "es",
+      "label": "ventas",
+      "pred": "ventas",
+      "confidence": 0.88,
+      "reason": "A prospective client asks if the agency would take a house in Santiago as a swap for a coastal property, which is a buying question.",
+      "subject": "¿Aceptan permuta?",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "lang": "es",
+      "label": "ventas",
+      "pred": "ventas",
+      "confidence": 0.95,
+      "reason": "Prospective client is looking for an ~80 m² commercial space in a tourist area for a new café and wants available listings.",
+      "subject": "Local comercial",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "lang": "en",
+      "label": "ventas",
+      "pred": "ventas",
+      "confidence": 0.95,
+      "reason": "A prospective client relocating from Boston is asking to view pet-friendly homes with a yard in March.",
+      "subject": "Moving from Boston",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "lang": "en",
+      "label": "ventas",
+      "pred": "ventas",
+      "confidence": 0.96,
+      "reason": "A prospective buyer is asking about pre-construction projects, floor plans and the payment schedule for a one-bedroom unit.",
+      "subject": "Pre-construction units",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "lang": "en",
+      "label": "ventas",
+      "pred": "ventas",
+      "confidence": 0.96,
+      "reason": "Prospective buyer asking to tour villas in a golf community, with a flexible budget.",
+      "subject": "Golf community",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "lang": "es",
+      "label": "soporte",
+      "pred": "soporte",
+      "confidence": 0.92,
+      "reason": "An existing tenant is asking for fumigation for ants in the apartment, which is a maintenance request that can wait until later this week.",
+      "subject": "Hormigas en la cocina",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "lang": "es",
+      "label": "soporte",
+      "pred": "soporte",
+      "confidence": 0.88,
+      "reason": "A current resident has a gate remote that stopped working and needs a replacement, which is an access issue for an existing client.",
+      "subject": "Control del portón",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "lang": "es",
+      "label": "soporte",
+      "pred": "soporte",
+      "confidence": 0.93,
+      "reason": "Existing client requesting a contract change to add spouse as co-holder and asking for required documents.",
+      "subject": "Cambio de titular",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "lang": "en",
+      "label": "soporte",
+      "pred": "soporte",
+      "confidence": 0.9,
+      "reason": "An existing tenant is asking for a maintenance check on the water heater, and nothing about it is urgent or a safety risk.",
+      "subject": "Hot water",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "lang": "en",
+      "label": "soporte",
+      "pred": "soporte",
+      "confidence": 0.9,
+      "reason": "A current resident is asking how to register guests at the front gate, which is an access question.",
+      "subject": "Guest access",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "lang": "en",
+      "label": "soporte",
+      "pred": "soporte",
+      "confidence": 0.88,
+      "reason": "An existing tenant is asking for maintenance to treat mold, and nothing suggests an emergency or a same-day deadline.",
+      "subject": "Mold in closet",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "lang": "es",
+      "label": "facturacion",
+      "pred": "facturacion",
+      "confidence": 0.9,
+      "reason": "El cliente pregunta por el método de pago de la renta y si hay recargos, lo cual es un asunto de pagos.",
+      "subject": "Pago con tarjeta",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "lang": "es",
+      "label": "facturacion",
+      "pred": "facturacion",
+      "confidence": 0.9,
+      "reason": "Un cliente pide los recibos de pago de enero a junio, y eso es un tema de facturación.",
+      "subject": "Recibos de enero a junio",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "lang": "es",
+      "label": "facturacion",
+      "pred": "facturacion",
+      "confidence": 0.85,
+      "reason": "Un inquilino actual pregunta si le cobrarán mora por pagar tarde la renta, lo cual es un tema de pagos.",
+      "subject": "Atraso en el pago",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "lang": "en",
+      "label": "facturacion",
+      "pred": "facturacion",
+      "confidence": 0.88,
+      "reason": "The sender is asking how to pay rent and whether paying by card costs extra.",
+      "subject": "Card payments",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "lang": "en",
+      "label": "facturacion",
+      "pred": "facturacion",
+      "confidence": 0.88,
+      "reason": "An existing tenant is asking about a late rent payment and a possible late fee, which is a payment matter.",
+      "subject": "Late payment",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "lang": "en",
+      "label": "facturacion",
+      "pred": "facturacion",
+      "confidence": 0.93,
+      "reason": "The sender is asking when a co-broker commission payment from a closed sale will be paid out.",
+      "subject": "Commission split",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "lang": "es",
+      "label": "spam",
+      "pred": "spam",
+      "confidence": 0.98,
+      "reason": "This is a classic inheritance scam asking for bank details, which is phishing and fraud.",
+      "subject": "Herencia pendiente",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "lang": "es",
+      "label": "spam",
+      "pred": "spam",
+      "confidence": 0.97,
+      "reason": "Oferta no solicitada de seguidores de Instagram, sin relación con propiedades ni clientes.",
+      "subject": "Seguidores reales",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "lang": "es",
+      "label": "spam",
+      "pred": "spam",
+      "confidence": 0.98,
+      "reason": "Unsolicited crypto investment pitch promising guaranteed daily returns, a typical scam unrelated to real estate.",
+      "subject": "Criptomonedas",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "lang": "en",
+      "label": "spam",
+      "pred": "spam",
+      "confidence": 0.98,
+      "reason": "Classic advance-fee inheritance scam asking for bank details.",
+      "subject": "Inheritance claim",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "lang": "en",
+      "label": "spam",
+      "pred": "spam",
+      "confidence": 0.98,
+      "reason": "This is an unsolicited offer to sell Instagram followers and has nothing to do with real estate.",
+      "subject": "10k real followers",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "lang": "en",
+      "label": "spam",
+      "pred": "spam",
+      "confidence": 0.98,
+      "reason": "Unsolicited crypto investment pitch promising guaranteed daily returns, a typical scam unrelated to real estate.",
+      "subject": "Crypto returns",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "lang": "es",
+      "label": "urgente",
+      "pred": "urgente",
+      "confidence": 0.95,
+      "reason": "Part of the terrace roof is collapsing right now and the frightened tenants are at risk.",
+      "subject": "El techo se está cayendo",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "lang": "es",
+      "label": "urgente",
+      "pred": "urgente",
+      "confidence": 0.95,
+      "reason": "Un huésped tiene fiebre muy alta y necesita ayuda médica inmediata.",
+      "subject": "Huésped con fiebre alta",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "lang": "es",
+      "label": "urgente",
+      "pred": "urgente",
+      "confidence": 0.93,
+      "reason": "Sewage overflow is a health hazard and active property damage, and they need a truck today.",
+      "subject": "Aguas negras en el patio",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "lang": "en",
+      "label": "urgente",
+      "pred": "urgente",
+      "confidence": 0.95,
+      "reason": "Part of a ceiling has collapsed during rain, so the property is being damaged right now and the tenants' safety is at risk.",
+      "subject": "Ceiling collapsed",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "lang": "en",
+      "label": "urgente",
+      "pred": "urgente",
+      "confidence": 0.96,
+      "reason": "A guest at the villa has a very high fever and needs help finding a clinic right away, so this is a health emergency.",
+      "subject": "Guest has high fever",
+      "model": "claude-opus-5-5"
+    },
+    {
+      "lang": "en",
+      "label": "urgente",
+      "pred": "urgente",
+      "confidence": 0.93,
+      "reason": "Septic tank overflowing right now with sewage across the yard is property damage and a health hazard, and they need service today.",
+      "subject": "Sewage overflow",
+      "model": "claude-opus-5-5"
+    }
+  ]
+}
