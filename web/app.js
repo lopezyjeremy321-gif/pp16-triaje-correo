@@ -111,7 +111,9 @@
     if (keys.length) {
       det.appendChild(el("h3", null, T.fields));
       var ul = el("ul", { "class": "fields" });
-      keys.forEach(function (k) { m.extracted[k].forEach(function (v) { ul.appendChild(el("li", null, k + ": " + v)); }); });
+      var KN = L === "es" ? { property_ref: "referencia", invoice: "factura", amount: "monto", phone: "teléfono", when: "cuándo" }
+                          : { property_ref: "listing", invoice: "invoice", amount: "amount", phone: "phone", when: "when" };
+      keys.forEach(function (k) { m.extracted[k].forEach(function (v) { ul.appendChild(el("li", null, (KN[k] || k) + ": " + v)); }); });
       det.appendChild(ul);
     }
     var btns = el("div", { "class": "btns" });
