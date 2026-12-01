@@ -1,0 +1,4 @@
+httpx>=0.27
+# Solo para instalaciones de clientes (triage/llm.py):
+anthropic
+pydantic>=2

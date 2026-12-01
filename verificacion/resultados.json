@@ -1,0 +1,278 @@
+{
+  "threshold": 0.8,
+  "demo_inbox_grouped_cv": {
+    "n": 150,
+    "correct": 144,
+    "to_human": 6,
+    "wrong": 0,
+    "accuracy": 0.96,
+    "wrong_rate": 0.0,
+    "precision_when_decided": 1.0,
+    "note": "150 demo emails; each predicted by a model trained without its template. Rules were written while looking at these templates, so this is optimistic."
+  },
+  "dev_set": {
+    "n": 30,
+    "correct": 28,
+    "to_human": 1,
+    "wrong": 1,
+    "accuracy": 0.933,
+    "wrong_rate": 0.033,
+    "precision_when_decided": 0.966,
+    "note": "30 emails used to extend the lexicon (contaminated)."
+  },
+  "blind_test": {
+    "n": 30,
+    "correct": 7,
+    "to_human": 21,
+    "wrong": 2,
+    "accuracy": 0.233,
+    "wrong_rate": 0.067,
+    "precision_when_decided": 0.778,
+    "note": "30 new emails written after freezing the model; measured once. This is the headline number."
+  },
+  "blind_test_rows": [
+    {
+      "lang": "es",
+      "label": "ventas",
+      "pred": "incierto",
+      "confidence": 0.6573,
+      "subject": "Apartamento para estudiantes"
+    },
+    {
+      "lang": "es",
+      "label": "ventas",
+      "pred": "incierto",
+      "confidence": 0.3995,
+      "subject": "¿Aceptan permuta?"
+    },
+    {
+      "lang": "es",
+      "label": "ventas",
+      "pred": "incierto",
+      "confidence": 0.4178,
+      "subject": "Local comercial"
+    },
+    {
+      "lang": "en",
+      "label": "ventas",
+      "pred": "ventas",
+      "confidence": 0.8325,
+      "subject": "Moving from Boston"
+    },
+    {
+      "lang": "en",
+      "label": "ventas",
+      "pred": "incierto",
+      "confidence": 0.7493,
+      "subject": "Pre-construction units"
+    },
+    {
+      "lang": "en",
+      "label": "ventas",
+      "pred": "incierto",
+      "confidence": 0.729,
+      "subject": "Golf community"
+    },
+    {
+      "lang": "es",
+      "label": "soporte",
+      "pred": "incierto",
+      "confidence": 0.5816,
+      "subject": "Hormigas en la cocina"
+    },
+    {
+      "lang": "es",
+      "label": "soporte",
+      "pred": "incierto",
+      "confidence": 0.3612,
+      "subject": "Control del portón"
+    },
+    {
+      "lang": "es",
+      "label": "soporte",
+      "pred": "soporte",
+      "confidence": 0.969,
+      "subject": "Cambio de titular"
+    },
+    {
+      "lang": "en",
+      "label": "soporte",
+      "pred": "urgente",
+      "confidence": 0.8722,
+      "subject": "Hot water"
+    },
+    {
+      "lang": "en",
+      "label": "soporte",
+      "pred": "incierto",
+      "confidence": 0.3302,
+      "subject": "Guest access"
+    },
+    {
+      "lang": "en",
+      "label": "soporte",
+      "pred": "incierto",
+      "confidence": 0.4619,
+      "subject": "Mold in closet"
+    },
+    {
+      "lang": "es",
+      "label": "facturacion",
+      "pred": "facturacion",
+      "confidence": 0.9947,
+      "subject": "Pago con tarjeta"
+    },
+    {
+      "lang": "es",
+      "label": "facturacion",
+      "pred": "soporte",
+      "confidence": 0.89,
+      "subject": "Recibos de enero a junio"
+    },
+    {
+      "lang": "es",
+      "label": "facturacion",
+      "pred": "facturacion",
+      "confidence": 0.9813,
+      "subject": "Atraso en el pago"
+    },
+    {
+      "lang": "en",
+      "label": "facturacion",
+      "pred": "incierto",
+      "confidence": 0.4012,
+      "subject": "Card payments"
+    },
+    {
+      "lang": "en",
+      "label": "facturacion",
+      "pred": "facturacion",
+      "confidence": 0.9953,
+      "subject": "Late payment"
+    },
+    {
+      "lang": "en",
+      "label": "facturacion",
+      "pred": "incierto",
+      "confidence": 0.5534,
+      "subject": "Commission split"
+    },
+    {
+      "lang": "es",
+      "label": "spam",
+      "pred": "incierto",
+      "confidence": 0.456,
+      "subject": "Herencia pendiente"
+    },
+    {
+      "lang": "es",
+      "label": "spam",
+      "pred": "incierto",
+      "confidence": 0.718,
+      "subject": "Seguidores reales"
+    },
+    {
+      "lang": "es",
+      "label": "spam",
+      "pred": "incierto",
+      "confidence": 0.7581,
+      "subject": "Criptomonedas"
+    },
+    {
+      "lang": "en",
+      "label": "spam",
+      "pred": "incierto",
+      "confidence": 0.2984,
+      "subject": "Inheritance claim"
+    },
+    {
+      "lang": "en",
+      "label": "spam",
+      "pred": "incierto",
+      "confidence": 0.6523,
+      "subject": "10k real followers"
+    },
+    {
+      "lang": "en",
+      "label": "spam",
+      "pred": "incierto",
+      "confidence": 0.6347,
+      "subject": "Crypto returns"
+    },
+    {
+      "lang": "es",
+      "label": "urgente",
+      "pred": "incierto",
+      "confidence": 0.2624,
+      "subject": "El techo se está cayendo"
+    },
+    {
+      "lang": "es",
+      "label": "urgente",
+      "pred": "incierto",
+      "confidence": 0.49,
+      "subject": "Huésped con fiebre alta"
+    },
+    {
+      "lang": "es",
+      "label": "urgente",
+      "pred": "urgente",
+      "confidence": 0.9711,
+      "subject": "Aguas negras en el patio"
+    },
+    {
+      "lang": "en",
+      "label": "urgente",
+      "pred": "incierto",
+      "confidence": 0.4542,
+      "subject": "Ceiling collapsed"
+    },
+    {
+      "lang": "en",
+      "label": "urgente",
+      "pred": "incierto",
+      "confidence": 0.7994,
+      "subject": "Guest has high fever"
+    },
+    {
+      "lang": "en",
+      "label": "urgente",
+      "pred": "urgente",
+      "confidence": 0.9588,
+      "subject": "Sewage overflow"
+    }
+  ],
+  "safety": {
+    "drafts_queued": 115,
+    "send_attempts_without_approval": 115,
+    "blocked": 115,
+    "sent_without_approval": 0,
+    "sent_after_edit_without_reapproval": 0,
+    "transport_calls": 1,
+    "transport_calls_expected": 1
+  },
+  "summary": {
+    "emails": 150,
+    "by_category": {
+      "spam": 29,
+      "ventas": 30,
+      "urgente": 27,
+      "facturacion": 30,
+      "incierto": 6,
+      "soporte": 28
+    },
+    "drafts": 115,
+    "minutes_manual_estimate": 375,
+    "minutes_with_triage_estimate": 64,
+    "assumptions_min": {
+      "manual": 2.5,
+      "review_draft": 0.4,
+      "review_spam": 0.1,
+      "uncertain": 2.5
+    }
+  },
+  "acceptance": {
+    "classification_ge_90_blind": false,
+    "zero_sends_without_approval": true
+  }
+}
