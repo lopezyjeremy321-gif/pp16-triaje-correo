@@ -1,0 +1,26 @@
+{
+  "/email-triage/": {
+    "title": "AI email triage with human approval: setup from $500",
+    "description": "Your Gmail or Microsoft 365 inbox sorted every morning, with drafts that cite your knowledge base and wait for your approval. Setup from $500 + $150/month."
+  },
+  "/es/triaje-de-correo/": {
+    "title": "Triaje de correo con IA y aprobación humana, desde $500",
+    "description": "Tu bandeja de Gmail o Microsoft 365 ordenada cada mañana, con borradores que citan tu base de conocimiento y esperan tu aprobación. Desde $500 + $150/mes."
+  },
+  "/demo/": {
+    "title": "Email triage demo: drafts with human approval",
+    "description": "Try a demo inbox of 150 fictional emails in English and Spanish, already sorted. Open one, check the draft and its source, and decide. Nothing is sent."
+  },
+  "/es/demo/": {
+    "title": "Demo de triaje de correo con borradores y aprobación",
+    "description": "Prueba una bandeja demo con 150 correos ficticios en español e inglés ya clasificados. Abre uno, revisa el borrador y su fuente, y decide. Nada se envía."
+  },
+  "/": {
+    "title": "Email triage with human approval: AI case study",
+    "description": "Case study with demo data: it sorts 150 emails, drafts replies that cite a knowledge base and waits for approval. 115 of 115 unapproved sends blocked."
+  },
+  "/es/": {
+    "title": "Triaje de correo con aprobación humana: caso de estudio",
+    "description": "Caso de estudio con datos demo: clasifica 150 correos, redacta respuestas con citas y espera aprobación. 115 de 115 envíos sin aprobar bloqueados."
+  }
+}

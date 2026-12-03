@@ -236,3 +236,8 @@ blockquote { margin: .6rem 0; padding: .6rem .9rem; border-left: 4px solid var(-
   .metrics { grid-template-columns: 1fr 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* móvil: las cifras grandes no empujan el ancho de la página */
+.metric { min-width: 0; }
+.metric .n { font-size: clamp(1.7rem, 7.5vw, 2.6rem); overflow-wrap: anywhere; }
+@media (max-width: 360px) { .metrics { grid-template-columns: 1fr; } }
