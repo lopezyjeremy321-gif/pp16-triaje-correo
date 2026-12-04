@@ -1,0 +1,32 @@
+{
+  "/": [
+    {"q": "How accurate is AI email triage on new emails it has never seen?", "a": "In a blind test of 30 new emails, Claude classified all 30 correctly, sent none to a person and got none wrong, at a 0.8 threshold. That was measured in development testing; it is measured again on each client's own emails."},
+    {"q": "Why not just sort my inbox with a keyword rules classifier instead of AI?", "a": "Because it falls short on new emails: on the same blind test of 30, the offline keyword classifier decided 7 correctly, sent 21 to a person and got 2 wrong. The conclusion on the page is that it is not enough for production."},
+    {"q": "How much review time does email triage save on 150 emails?", "a": "On the demo inbox, the estimate went from 375 minutes by hand to about 64 with triage, with 115 drafts ready to approve. The data comes from Puerto Plata Realty, a fictional company."},
+    {"q": "What categories does it sort business emails into, and what happens when it is unsure?", "a": "Sales, support, billing, spam and urgent. When it is unsure, the email is marked uncertain and goes to a person."},
+    {"q": "How do I know where the information in a drafted reply came from?", "a": "Each draft cites the knowledge-base article it used, so you can check the source before you approve, edit or reject it. Editing a draft requires approving it again."}
+  ],
+  "/email-triage/": [
+    {"q": "How much does it cost to set up AI email triage for Gmail or Microsoft 365?", "a": "Setup starts at $500, one-time, depending on mailboxes and connectors. Maintenance starts at $150 a month for rule tuning, knowledge base, monitoring and support; API usage is billed separately at cost."},
+    {"q": "Is AI email triage a fit for a business that gets 50 to 300 emails a day in English and Spanish?", "a": "Yes, that is who it is for: real estate, clinics, law offices and shops with 50 to 300 emails a day in English and Spanish. Categories and rules are tuned to your business."},
+    {"q": "How will I know when drafted replies are waiting for my approval?", "a": "The approval queue alerts you by Telegram, Slack or email. You also get a daily summary with the number of emails, estimated time saved and the percentage approved unchanged."},
+    {"q": "Can I revoke the inbox permissions if I stop using the service?", "a": "Yes. It uses minimal permissions, read and create drafts, that you can revoke at any time. Credentials live in your account or a secrets manager, never in code."},
+    {"q": "Can the email triage run on n8n if my business already uses it?", "a": "Yes, there is an n8n option if you already use it."},
+    {"q": "What kind of agreement do we sign for an email triage setup?", "a": "A contract with a liability cap and the data handling note attached. That note covers minimal revocable permissions, no automatic sending and approval logs kept for 90 days."}
+  ],
+  "/es/": [
+    {"q": "¿Qué tan preciso es el triaje de correo con IA en correos nuevos que nunca ha visto?", "a": "En una prueba ciega con 30 correos nuevos, Claude clasificó bien los 30, no mandó ninguno a una persona y no se equivocó en ninguno, con umbral de 0,8. Se midió en pruebas de desarrollo; con cada cliente se vuelve a medir con sus propios correos."},
+    {"q": "¿Por qué no ordenar mi bandeja con un clasificador de palabras clave en lugar de IA?", "a": "Porque se queda corto con correos nuevos: en la misma prueba ciega de 30, el clasificador sin conexión decidió bien 7, mandó 21 a una persona y se equivocó en 2. La conclusión de la página es que no basta para producción."},
+    {"q": "¿Cuánto tiempo de revisión ahorra el triaje de correo en 150 correos?", "a": "En la bandeja demo, la estimación pasó de 375 minutos a mano a unos 64 con triaje, con 115 borradores listos para aprobar. Los datos son de Puerto Plata Realty, una empresa ficticia."},
+    {"q": "¿En qué categorías clasifica los correos de un negocio y qué pasa si duda?", "a": "Ventas, soporte, facturación, spam y urgente. Si duda, el correo queda como incierto y va a una persona."},
+    {"q": "¿Cómo sé de dónde sacó la información una respuesta redactada?", "a": "Cada borrador cita el artículo de la base de conocimiento que usó, así que puedes revisar la fuente antes de aprobar, editar o rechazar. Editar un borrador obliga a aprobarlo otra vez."}
+  ],
+  "/es/triaje-de-correo/": [
+    {"q": "¿Cuánto cuesta implementar el triaje de correo con IA en Gmail o Microsoft 365?", "a": "La implementación cuesta desde $500, pago único según buzones y conectores. El mantenimiento cuesta desde $150 al mes por ajustes de reglas, base de conocimiento, monitoreo y soporte; el costo de la API se factura aparte, al costo."},
+    {"q": "¿El triaje de correo sirve para un negocio que recibe de 50 a 300 correos al día en español e inglés?", "a": "Sí, es para eso: inmobiliarias, clínicas, despachos y tiendas con 50 a 300 correos al día en español e inglés. Las categorías y reglas se adaptan a tu negocio."},
+    {"q": "¿Cómo me entero de que hay respuestas esperando mi aprobación?", "a": "La cola de aprobación te avisa por Telegram, Slack o correo. Además recibes un resumen diario con los correos, el tiempo estimado ahorrado y el porcentaje aprobado sin cambios."},
+    {"q": "¿Puedo revocar los permisos del buzón si dejo de usar el servicio?", "a": "Sí. Usa permisos mínimos, leer y crear borradores, que puedes revocar en cualquier momento. Las credenciales viven en tu cuenta o en un gestor de secretos, nunca en el código."},
+    {"q": "¿El triaje de correo puede funcionar con n8n si mi negocio ya lo usa?", "a": "Sí, hay una alternativa con n8n si ya usas esa herramienta."},
+    {"q": "¿Qué tipo de acuerdo firmamos para instalar el triaje de correo?", "a": "Un contrato con límite de responsabilidad y la nota de tratamiento de datos anexa. Esa nota cubre permisos mínimos y revocables, sin envío automático y registros de aprobación conservados 90 días."}
+  ]
+}
