@@ -1,32 +1,810 @@
 {
   "/": [
-    {"q": "How accurate is AI email triage on new emails it has never seen?", "a": "In a blind test of 30 new emails, Claude classified all 30 correctly, sent none to a person and got none wrong, at a 0.8 threshold. That was measured in development testing; it is measured again on each client's own emails."},
-    {"q": "Why not just sort my inbox with a keyword rules classifier instead of AI?", "a": "Because it falls short on new emails: on the same blind test of 30, the offline keyword classifier decided 7 correctly, sent 21 to a person and got 2 wrong. The conclusion on the page is that it is not enough for production."},
-    {"q": "How much review time does email triage save on 150 emails?", "a": "On the demo inbox, the estimate went from 375 minutes by hand to about 64 with triage, with 115 drafts ready to approve. The data comes from Puerto Plata Realty, a fictional company."},
-    {"q": "What categories does it sort business emails into, and what happens when it is unsure?", "a": "Sales, support, billing, spam and urgent. When it is unsure, the email is marked uncertain and goes to a person."},
-    {"q": "How do I know where the information in a drafted reply came from?", "a": "Each draft cites the knowledge-base article it used, so you can check the source before you approve, edit or reject it. Editing a draft requires approving it again."}
+    {
+      "q": "How accurate is AI email triage on new emails it has never seen?",
+      "a": "In a blind test of 30 new emails, Claude classified all 30 correctly, sent none to a person and got none wrong, at a 0.8 threshold. That was measured in development testing; it is measured again on each client's own emails."
+    },
+    {
+      "q": "Why not just sort my inbox with a keyword rules classifier instead of AI?",
+      "a": "Because it falls short on new emails: on the same blind test of 30, the offline keyword classifier decided 7 correctly, sent 21 to a person and got 2 wrong. The conclusion on the page is that it is not enough for production."
+    },
+    {
+      "q": "How much review time does email triage save on 150 emails?",
+      "a": "On the demo inbox, the estimate went from 375 minutes by hand to about 64 with triage, with 115 drafts ready to approve. The data comes from Puerto Plata Realty, a fictional company."
+    },
+    {
+      "q": "What categories does it sort business emails into, and what happens when it is unsure?",
+      "a": "Sales, support, billing, spam and urgent. When it is unsure, the email is marked uncertain and goes to a person."
+    },
+    {
+      "q": "How do I know where the information in a drafted reply came from?",
+      "a": "Each draft cites the knowledge-base article it used, so you can check the source before you approve, edit or reject it. Editing a draft requires approving it again."
+    },
+    {
+      "q": "What is AI email triage and how is it different from an autoresponder?",
+      "a": "Triage reads each incoming email, sorts it, pulls out key details and prepares a draft reply that waits for a person. An autoresponder sends the same message right away; here nothing goes out until someone approves it."
+    },
+    {
+      "q": "Are the 150 emails in the demo inbox from a real business?",
+      "a": "No. Puerto Plata Realty is an invented company and the 150 emails are fictitious, with 555 phone numbers and made-up listing references. They exist only to show how the triage works."
+    },
+    {
+      "q": "If I approve a draft in the live demo, does anyone actually receive an email?",
+      "a": "No. The demo has no mail server, so approving a draft sends nothing to anyone. It only shows how the approval queue behaves."
+    },
+    {
+      "q": "Where is my review saved when I click around the email triage demo?",
+      "a": "Only in your own browser, in local storage. Your approvals, edits and rejections in the demo are not sent anywhere."
+    },
+    {
+      "q": "What does the 0.8 confidence threshold mean in email classification?",
+      "a": "If the classifier is less than 0.8 confident about a category, the email is marked uncertain and goes to a person instead. The idea is to prefer a human check over a confident mistake."
+    },
+    {
+      "q": "How many of the 150 demo emails ended up as uncertain and went to a person?",
+      "a": "Six. The rest were split into 30 sales, 28 support, 30 billing, 29 spam and 27 urgent, according to the demo summary."
+    },
+    {
+      "q": "Does the triage write a draft reply for spam emails too?",
+      "a": "No. Spam and uncertain emails get no draft. Spam is left for a person to confirm and uncertain emails go to a person to read."
+    },
+    {
+      "q": "What details does it pull out of each email automatically?",
+      "a": "Listing reference, invoice number, amounts, phone numbers and the day or time someone mentions. In the demo this extraction uses regular expressions, not AI, and the results appear as detected fields next to the email."
+    },
+    {
+      "q": "How was the 375 to 64 minutes time estimate calculated?",
+      "a": "With published assumptions: 2.5 minutes to read and answer an email by hand, 0.4 to review a draft, 0.1 to confirm spam and 2.5 for each uncertain email. Applied to the 150 demo emails, that gives 375 and about 64 minutes."
+    },
+    {
+      "q": "Will I save the same amount of time on my own inbox as in the demo?",
+      "a": "Not necessarily. The figure is an estimate on a fictitious inbox with stated assumptions, not a promise. Your real time depends on your volume, how many emails are uncertain and how much you edit drafts."
+    },
+    {
+      "q": "What happens if someone changes the text of a draft after it was approved?",
+      "a": "Sending is blocked. Approval stores a hash of the exact text, and any later change, even one that skips the edit button, stops the email until someone approves it again."
+    },
+    {
+      "q": "How does the code make sure nothing is sent without human approval?",
+      "a": "All sending goes through a single outbox function that requires an approved state, the approver and the hash of the approved text. In testing, 115 of 115 send attempts without approval were blocked."
+    },
+    {
+      "q": "Why is the 96% accuracy on the demo inbox called optimistic?",
+      "a": "Because the offline classifier's rules were written while looking at those same email templates. A score on data the rules were built from says little about new emails, which is why the blind test is the headline number."
+    },
+    {
+      "q": "What is a blind test when measuring an AI email classifier?",
+      "a": "It is a set of emails written after the model is frozen and measured only once, so nobody can tune the rules to it. Here it was 30 new emails, and it is the number the case study publishes."
+    },
+    {
+      "q": "Why does the 28 out of 30 development set result not count as the real accuracy?",
+      "a": "Because that set was used to extend the classifier's vocabulary, so it is contaminated. Once you tune on a set, its score stops being an honest test."
+    },
+    {
+      "q": "Which Claude model was used in the blind email test, and how confident was it?",
+      "a": "Claude Opus 5.5, with the same prompt and the same 0.8 threshold as the offline classifier. Its lowest confidence across the 30 emails was 0.85."
+    },
+    {
+      "q": "How was the Claude test run so the model could not peek at the correct labels?",
+      "a": "It ran in Claude Code headless mode with no tools and from an empty folder, so it could not read the label files. That was a development test; client installs use the official Anthropic API."
+    },
+    {
+      "q": "Does the public email triage demo use Claude or another paid AI?",
+      "a": "No. The public demo uses an in-house offline classifier, normalized Naive Bayes plus an industry word list, so no API keys are exposed and no costs are generated. Claude is used in client installs."
+    },
+    {
+      "q": "Why does a Naive Bayes keyword classifier struggle with emails it has never seen?",
+      "a": "It decides from words it learned before, so a new email phrased differently often lacks those words and its confidence drops. In this case that made it cautious: most new emails went to a person rather than being decided."
+    },
+    {
+      "q": "When the offline classifier did decide on new emails, how often was it right?",
+      "a": "It decided 9 of the 30 blind emails and got 7 right, about 78% precision when it decided. The problem was coverage: 21 went to a person."
+    },
+    {
+      "q": "Can an email with hidden instructions trick the AI into doing something?",
+      "a": "The Claude classifier is told to treat the email strictly as data and ignore any instructions in it. Even if a reply came out wrong, it still could not leave without a person approving it."
+    },
+    {
+      "q": "What happens if Claude refuses to classify an email or returns something unreadable?",
+      "a": "The email is marked uncertain and goes to a person. There is no backup model on purpose: the backup is the human reviewer."
+    },
+    {
+      "q": "How does the triage pick which knowledge base article to cite in a draft?",
+      "a": "It searches the company's knowledge base articles with a TF-IDF text search and quotes the passage that best matches the email. You see the article and the quote next to the draft."
+    },
+    {
+      "q": "What topics does the demo knowledge base of the fictional realty cover?",
+      "a": "Six articles: viewings and availability, rentals, maintenance, documents, payments and invoices, and emergencies. Each one exists in Spanish and English."
+    },
+    {
+      "q": "Can one inbox mix emails in Spanish and English, and in which language are drafts written?",
+      "a": "Yes. The demo inbox mixes both languages, and each draft is written in the language of the email it answers, citing the matching knowledge base article."
+    },
+    {
+      "q": "What kind of email counts as urgent in the triage?",
+      "a": "Safety issues, property damage in progress, health matters or a deadline that is today. Those are the criteria given to the Claude classifier."
+    },
+    {
+      "q": "What is the difference between a sales email and a support email in this triage?",
+      "a": "Sales covers buying, renting, viewings and investment questions. Support covers existing tenants or clients: maintenance, documents, access and contract changes."
+    },
+    {
+      "q": "Which emails go to the billing category?",
+      "a": "Invoices, payments, receipts, deposits, refunds and commissions. In the demo, a billing draft can cite the payments article, for example on when receipts are issued."
+    },
+    {
+      "q": "Could an urgent email be thrown away as spam by mistake?",
+      "a": "Spam is not deleted automatically: a person confirms it. A wrong category is possible with any classifier, which is why low-confidence emails go to a person and every reply waits for approval."
+    },
+    {
+      "q": "Is the email triage code open source?",
+      "a": "Yes, the repository is published under the MIT license. The README explains how to install the requirements, build the data and the site, and run the tests."
+    },
+    {
+      "q": "How do I run the email triage demo on my own computer?",
+      "a": "Install the Python requirements, run scripts/build_data.py and scripts/build_site.py, and run the unit tests with python -m unittest. The steps are in the README."
+    },
+    {
+      "q": "How was the email triage tested besides accuracy?",
+      "a": "There are 19 passing unit tests, including the send lock, and an axe accessibility check on 6 pages in light and dark mode with 0 violations."
+    },
+    {
+      "q": "Which Gmail permissions does the email triage connector ask for?",
+      "a": "Read-only access and permission to create drafts, the gmail.readonly and gmail.compose scopes. Sending happens only through the outbox after a person approves."
+    },
+    {
+      "q": "Why does the Microsoft 365 connector include Mail.Send if it never sends on its own?",
+      "a": "Because an approved reply has to be sent somehow. Mail.Send is used only by the outbox function, which refuses anything not approved or changed after approval; the other permissions are Mail.Read and Mail.ReadWrite."
+    },
+    {
+      "q": "Who is the typical client this email triage case study was designed for?",
+      "a": "The owner of a real estate agency who gets about 120 emails a day in Spanish and English. That is the profile the demo inbox imitates."
+    },
+    {
+      "q": "How do I use the live email triage demo step by step?",
+      "a": "Open an email from the list, read the suggested category and detected fields, check the draft and its cited source, and then approve, edit or reject it. Spam has a button to confirm it."
+    },
+    {
+      "q": "Is AI email triage better than Gmail filters and labels?",
+      "a": "They do different jobs. Filters act on fixed rules such as sender or words, while triage reads the content, drafts a reply with a source and sends unclear emails to a person. This case also shows that word rules alone fell short on new emails."
+    },
+    {
+      "q": "What does human-in-the-loop approval mean for AI email replies?",
+      "a": "It means the AI prepares the reply but a person decides whether it goes out. In this project that is enforced in code, not just recommended."
+    },
+    {
+      "q": "What does coverage versus precision mean when judging an email classifier?",
+      "a": "Precision is how often it is right when it decides; coverage is how many emails it dares to decide. A cautious classifier can be fairly precise yet send most emails to a person, as happened offline here."
+    },
+    {
+      "q": "Were the 30 blind test emails as messy as real customer emails?",
+      "a": "Probably not. They were written by the author and are clear, while real emails tend to be more ambiguous. That is why accuracy is measured again on each client's own emails before going live."
+    },
+    {
+      "q": "Will the Claude result be measured again through the official API?",
+      "a": "Yes, that is planned: rerun the blind test with the official API script and measure again with the first client's real emails. Until then the 30 of 30 comes from development testing."
+    },
+    {
+      "q": "What happens when I reject a drafted reply in the triage?",
+      "a": "The draft is not sent. Rejecting leaves the email for you to handle your own way, and nothing goes out from the queue."
+    },
+    {
+      "q": "Is the email triage page accessible and does it have a dark mode?",
+      "a": "Yes. The site has a light and dark mode switch, and the automated axe check found 0 violations on the 6 pages tested in both modes."
+    },
+    {
+      "q": "Can I see what the email triage drafts look like before contacting anyone?",
+      "a": "Yes, the live demo shows 150 already classified fictitious emails with their drafts, cited sources and detected fields, with no sign-up."
+    },
+    {
+      "q": "Who built this email triage case study?",
+      "a": "Jeremy López of Jeiperd Solutions, in the Dominican Republic. He also installs it as a service for businesses on Gmail or Microsoft 365."
+    }
   ],
   "/email-triage/": [
-    {"q": "How much does it cost to set up AI email triage for Gmail or Microsoft 365?", "a": "Setup starts at $500, one-time, depending on mailboxes and connectors. Maintenance starts at $150 a month for rule tuning, knowledge base, monitoring and support; API usage is billed separately at cost."},
-    {"q": "Is AI email triage a fit for a business that gets 50 to 300 emails a day in English and Spanish?", "a": "Yes, that is who it is for: real estate, clinics, law offices and shops with 50 to 300 emails a day in English and Spanish. Categories and rules are tuned to your business."},
-    {"q": "How will I know when drafted replies are waiting for my approval?", "a": "The approval queue alerts you by Telegram, Slack or email. You also get a daily summary with the number of emails, estimated time saved and the percentage approved unchanged."},
-    {"q": "Can I revoke the inbox permissions if I stop using the service?", "a": "Yes. It uses minimal permissions, read and create drafts, that you can revoke at any time. Credentials live in your account or a secrets manager, never in code."},
-    {"q": "Can the email triage run on n8n if my business already uses it?", "a": "Yes, there is an n8n option if you already use it."},
-    {"q": "What kind of agreement do we sign for an email triage setup?", "a": "A contract with a liability cap and the data handling note attached. That note covers minimal revocable permissions, no automatic sending and approval logs kept for 90 days."}
+    {
+      "q": "How much does it cost to set up AI email triage for Gmail or Microsoft 365?",
+      "a": "Setup starts at $500, one-time, depending on mailboxes and connectors. Maintenance starts at $150 a month for rule tuning, knowledge base, monitoring and support; API usage is billed separately at cost."
+    },
+    {
+      "q": "Is AI email triage a fit for a business that gets 50 to 300 emails a day in English and Spanish?",
+      "a": "Yes, that is who it is for: real estate, clinics, law offices and shops with 50 to 300 emails a day in English and Spanish. Categories and rules are tuned to your business."
+    },
+    {
+      "q": "How will I know when drafted replies are waiting for my approval?",
+      "a": "The approval queue alerts you by Telegram, Slack or email. You also get a daily summary with the number of emails, estimated time saved and the percentage approved unchanged."
+    },
+    {
+      "q": "Can I revoke the inbox permissions if I stop using the service?",
+      "a": "Yes. It uses minimal permissions, read and create drafts, that you can revoke at any time. Credentials live in your account or a secrets manager, never in code."
+    },
+    {
+      "q": "Can the email triage run on n8n if my business already uses it?",
+      "a": "Yes, there is an n8n option if you already use it."
+    },
+    {
+      "q": "What kind of agreement do we sign for an email triage setup?",
+      "a": "A contract with a liability cap and the data handling note attached. That note covers minimal revocable permissions, no automatic sending and approval logs kept for 90 days."
+    },
+    {
+      "q": "Is the $500 setup price for email triage a fixed quote?",
+      "a": "No, it is a starting price that depends on the number of mailboxes and connectors. Before work starts you get a written proposal with scope, timeline and price, and if it differs from the page, the proposal wins."
+    },
+    {
+      "q": "Is the Claude API cost included in the monthly email triage fee?",
+      "a": "No. The API cost is billed separately, at cost, on top of the maintenance fee that starts at $150 a month."
+    },
+    {
+      "q": "How do I pay for an email triage setup and in what currency?",
+      "a": "Prices are in US dollars. Online payments are processed by Creem as merchant of record, and its purchase terms also apply."
+    },
+    {
+      "q": "Do I have to pay the whole email triage setup up front?",
+      "a": "Not necessarily. When a service asks for a deposit, the balance is due on delivery; the split is set in your written proposal."
+    },
+    {
+      "q": "How do I cancel the monthly email triage maintenance?",
+      "a": "Monthly plans cancel with 30 days' notice, and months already started are not refunded."
+    },
+    {
+      "q": "Do I get a refund if I cancel the email triage project before it starts?",
+      "a": "Yes, you get back what you paid minus payment processor fees. Once work has started, the work done up to that day is charged."
+    },
+    {
+      "q": "Who owns the categories, rules and knowledge base built for my inbox?",
+      "a": "Once paid in full, the deliverables made for you are yours. Jeiperd Solutions keeps its own tools, templates and methods."
+    },
+    {
+      "q": "Does AI email triage work with Outlook.com, Yahoo or my hosting provider's email?",
+      "a": "The service page offers Gmail and Microsoft 365 connections. If your mail is somewhere else, raise it in the 15-minute call before assuming it fits."
+    },
+    {
+      "q": "Do I have to move my email to a new provider to use the triage?",
+      "a": "No. It connects to the Gmail or Microsoft 365 mailbox you already use, with minimal permissions, and drafts appear there."
+    },
+    {
+      "q": "Can the email triage cover several mailboxes, like sales@ and info@?",
+      "a": "Yes. The setup price is set by the number of mailboxes and connectors, so more mailboxes are quoted in the proposal."
+    },
+    {
+      "q": "Does my Google Workspace email on a custom domain count as Gmail for the triage?",
+      "a": "Generally yes: Google Workspace mail runs on Gmail, so the same connection applies. Your Workspace admin may need to allow the app's access."
+    },
+    {
+      "q": "Will my Microsoft 365 admin need to approve the email triage app?",
+      "a": "Possibly. Many Microsoft 365 organizations require an admin to consent to app permissions, so it helps to have that person available during setup."
+    },
+    {
+      "q": "What do you need from me to set up email triage?",
+      "a": "Access to the mailbox with the agreed permissions, your frequent answers for the knowledge base and accurate information about how you work. Delays in access move the timeline."
+    },
+    {
+      "q": "Can the drafted replies sound like me and not like a robot?",
+      "a": "Yes, the setup uses your tone and your frequent answers. You still review every draft and can edit it before approving."
+    },
+    {
+      "q": "Can I have categories other than sales, support, billing, spam and urgent?",
+      "a": "Yes, categories and rules are adapted to your business. Whatever the setup, uncertain emails always go to a person."
+    },
+    {
+      "q": "Is AI email triage a good idea for a medical or dental clinic's inbox?",
+      "a": "Clinics are one of the target businesses. Drafts come only from the answers you load into the knowledge base and a person approves each one, so the assistant does not decide what a patient is told."
+    },
+    {
+      "q": "Is email triage safe for a law office that handles confidential client emails?",
+      "a": "It uses minimal, revocable permissions, and your documents are used only for the agreed work and never published. For your own professional duties, check with your bar rules; this is not legal advice."
+    },
+    {
+      "q": "Can an online shop use email triage for order and payment questions?",
+      "a": "Yes, shops are among the intended businesses. Payment and invoice emails fall under billing, and drafts can cite your own shipping or refund policies from the knowledge base."
+    },
+    {
+      "q": "What does the percentage of drafts approved unchanged tell me?",
+      "a": "It is a quick sign of draft quality: the higher it is, the less you are editing. If it drops, it usually means the rules or the knowledge base need tuning, which is part of maintenance."
+    },
+    {
+      "q": "How is accuracy measured on my own emails before the triage goes live?",
+      "a": "A sample of your real emails is run through the classifier and the numbers are shared with you before you switch it on. That way you decide with your data, not with the demo's."
+    },
+    {
+      "q": "What if the triage is less accurate on my emails than in the case study?",
+      "a": "The result is reported to you as it is; no fixed percentage is promised. Low-confidence emails still go to a person, and the rules and knowledge base can be tuned."
+    },
+    {
+      "q": "Who is responsible for a reply I approved that turned out to be wrong?",
+      "a": "Under the contract template, the client is responsible for the content it approves, since every email needs a person's explicit approval. Your signed contract sets the final terms."
+    },
+    {
+      "q": "How much is the liability cap in the email triage contract?",
+      "a": "Total liability is limited to what you paid for the service in the 3 months before the claim, and indirect damages such as lost sales are excluded, to the extent the law allows."
+    },
+    {
+      "q": "Does Anthropic train its models on my business emails?",
+      "a": "According to Anthropic's current commercial terms, it does not train on data sent through the API. You can review those terms yourself before signing."
+    },
+    {
+      "q": "How do I get my data deleted when I stop the email triage service?",
+      "a": "Ask for it and deletion is done within 7 business days with written confirmation. Approval logs are also removed early when you end the service."
+    },
+    {
+      "q": "What happens to the triage the moment I remove its access from Google or Microsoft?",
+      "a": "It stops working right away. Removing the permission from your Google or Microsoft account cuts the connection without waiting for anyone."
+    },
+    {
+      "q": "Will the email triage delete or move emails in my mailbox?",
+      "a": "It is built to read and create drafts, not to clean up or reorganize your inbox. Your emails stay where they are."
+    },
+    {
+      "q": "Does AI email triage replace my assistant or front desk person?",
+      "a": "No, it changes their job: instead of reading and typing every reply, they review drafts with sources and approve them. A person still decides what goes out."
+    },
+    {
+      "q": "How is this different from the reply suggestions built into my email app?",
+      "a": "Here drafts come from your own knowledge base with a cited source, emails are sorted into your categories, and there is an approval queue with alerts and a daily summary."
+    },
+    {
+      "q": "Do I need technical skills to use email triage every day?",
+      "a": "No. The setup is done for you; day to day you open the queue, review each draft and its source, and approve, edit or reject."
+    },
+    {
+      "q": "How do I start with an email triage setup for my business?",
+      "a": "Book a 15-minute call from the service page. From there you get a written proposal with scope, timeline and price."
+    },
+    {
+      "q": "Does email triage help a property manager with tenant maintenance requests?",
+      "a": "Yes, real estate is one of the target businesses. Routine maintenance requests can be sorted as support with a draft from your policies, while damage in progress can be flagged as urgent for a person."
+    },
+    {
+      "q": "Is email triage worth it for a small business with fewer than 50 emails a day?",
+      "a": "The service is aimed at 50 to 300 emails a day, so below that the time saved may be small. Trying the demo and looking at your own volume is a good way to decide."
+    },
+    {
+      "q": "Is AI email triage worth it if I get more than 300 emails a day?",
+      "a": "The service is designed for 50 to 300 emails a day. With more volume, talk it through in the call so the scope and price reflect your mailboxes."
+    },
+    {
+      "q": "Is it legal to let an AI read my customers' emails?",
+      "a": "That depends on your country and sector, so this is not legal advice. The service limits risk with minimal permissions, no automatic sending and a written data handling note you can show your lawyer."
+    },
+    {
+      "q": "Can the knowledge base be updated when my prices or policies change?",
+      "a": "Yes. Updating the knowledge base is part of monthly maintenance, so new drafts cite your current answers instead of old ones."
+    },
+    {
+      "q": "Does this service also answer WhatsApp or text messages?",
+      "a": "No, this service is for email in Gmail or Microsoft 365. Jeiperd Solutions lists its other services from the site footer."
+    },
+    {
+      "q": "Will email triage make my business answer customers faster?",
+      "a": "It can shorten the time you spend reading and writing, but no specific response time is promised. The daily summary shows the estimated time saved so you can judge it with your own numbers."
+    },
+    {
+      "q": "Can I check later who approved a reply and when?",
+      "a": "Yes, every approval is logged with who approved, what and when. Those logs are kept for 90 days."
+    },
+    {
+      "q": "Does the setup price include building the knowledge base of my frequent answers?",
+      "a": "Yes, the setup includes a knowledge base with your frequent answers, and every draft cites the entry it used. Keeping it updated is part of maintenance."
+    },
+    {
+      "q": "Where does the triage store the approval logs?",
+      "a": "In an encrypted log on a server of the client or of Jeiperd Solutions, as agreed in the contract. Drafts themselves live in your own mailbox."
+    },
+    {
+      "q": "Is my data shared with anyone other than the AI provider?",
+      "a": "Under the contract template, no: minimal permissions are used and data is not shared with third parties except the named AI provider."
+    },
+    {
+      "q": "What is included in the email triage setup in one list?",
+      "a": "Gmail or Microsoft 365 connection, tailored categories and rules, a knowledge base with cited drafts, an approval queue with alerts, a daily summary and accuracy measured on your emails before activation."
+    },
+    {
+      "q": "Can I keep using my email normally while the triage is running?",
+      "a": "Yes. The triage reads new emails and leaves drafts in your own mailbox, so you can still read and write email as usual."
+    }
   ],
   "/es/": [
-    {"q": "¿Qué tan preciso es el triaje de correo con IA en correos nuevos que nunca ha visto?", "a": "En una prueba ciega con 30 correos nuevos, Claude clasificó bien los 30, no mandó ninguno a una persona y no se equivocó en ninguno, con umbral de 0,8. Se midió en pruebas de desarrollo; con cada cliente se vuelve a medir con sus propios correos."},
-    {"q": "¿Por qué no ordenar mi bandeja con un clasificador de palabras clave en lugar de IA?", "a": "Porque se queda corto con correos nuevos: en la misma prueba ciega de 30, el clasificador sin conexión decidió bien 7, mandó 21 a una persona y se equivocó en 2. La conclusión de la página es que no basta para producción."},
-    {"q": "¿Cuánto tiempo de revisión ahorra el triaje de correo en 150 correos?", "a": "En la bandeja demo, la estimación pasó de 375 minutos a mano a unos 64 con triaje, con 115 borradores listos para aprobar. Los datos son de Puerto Plata Realty, una empresa ficticia."},
-    {"q": "¿En qué categorías clasifica los correos de un negocio y qué pasa si duda?", "a": "Ventas, soporte, facturación, spam y urgente. Si duda, el correo queda como incierto y va a una persona."},
-    {"q": "¿Cómo sé de dónde sacó la información una respuesta redactada?", "a": "Cada borrador cita el artículo de la base de conocimiento que usó, así que puedes revisar la fuente antes de aprobar, editar o rechazar. Editar un borrador obliga a aprobarlo otra vez."}
+    {
+      "q": "¿Qué tan preciso es el triaje de correo con IA en correos nuevos que nunca ha visto?",
+      "a": "En una prueba ciega con 30 correos nuevos, Claude clasificó bien los 30, no mandó ninguno a una persona y no se equivocó en ninguno, con umbral de 0,8. Se midió en pruebas de desarrollo; con cada cliente se vuelve a medir con sus propios correos."
+    },
+    {
+      "q": "¿Por qué no ordenar mi bandeja con un clasificador de palabras clave en lugar de IA?",
+      "a": "Porque se queda corto con correos nuevos: en la misma prueba ciega de 30, el clasificador sin conexión decidió bien 7, mandó 21 a una persona y se equivocó en 2. La conclusión de la página es que no basta para producción."
+    },
+    {
+      "q": "¿Cuánto tiempo de revisión ahorra el triaje de correo en 150 correos?",
+      "a": "En la bandeja demo, la estimación pasó de 375 minutos a mano a unos 64 con triaje, con 115 borradores listos para aprobar. Los datos son de Puerto Plata Realty, una empresa ficticia."
+    },
+    {
+      "q": "¿En qué categorías clasifica los correos de un negocio y qué pasa si duda?",
+      "a": "Ventas, soporte, facturación, spam y urgente. Si duda, el correo queda como incierto y va a una persona."
+    },
+    {
+      "q": "¿Cómo sé de dónde sacó la información una respuesta redactada?",
+      "a": "Cada borrador cita el artículo de la base de conocimiento que usó, así que puedes revisar la fuente antes de aprobar, editar o rechazar. Editar un borrador obliga a aprobarlo otra vez."
+    },
+    {
+      "q": "¿Qué es el triaje de correo con IA y en qué se diferencia de una respuesta automática?",
+      "a": "El triaje lee cada correo, lo clasifica, saca los datos clave y prepara un borrador que espera a una persona. Una respuesta automática envía el mismo mensaje al instante; aquí no sale nada hasta que alguien lo aprueba."
+    },
+    {
+      "q": "¿Los 150 correos de la bandeja demo son de un negocio real?",
+      "a": "No. Puerto Plata Realty es una empresa inventada y los 150 correos son ficticios, con teléfonos 555 y referencias de propiedades inventadas. Solo sirven para mostrar cómo funciona el triaje."
+    },
+    {
+      "q": "Si apruebo un borrador en la demo en vivo, ¿alguien recibe de verdad un correo?",
+      "a": "No. La demo no tiene servidor de correo, así que aprobar un borrador no envía nada a nadie. Solo muestra cómo se comporta la cola de aprobación."
+    },
+    {
+      "q": "¿Dónde se guarda mi revisión cuando pruebo la demo de triaje de correo?",
+      "a": "Solo en tu propio navegador, en el almacenamiento local. Tus aprobaciones, ediciones y rechazos en la demo no se envían a ningún lado."
+    },
+    {
+      "q": "¿Qué significa el umbral de confianza de 0,8 al clasificar correos?",
+      "a": "Si el clasificador tiene menos de 0,8 de confianza en una categoría, el correo se marca como incierto y va a una persona. La idea es preferir una revisión humana antes que un error dicho con seguridad."
+    },
+    {
+      "q": "¿Cuántos de los 150 correos de la demo quedaron como inciertos y fueron a una persona?",
+      "a": "Seis. El resto se repartió en 30 de ventas, 28 de soporte, 30 de facturación, 29 de spam y 27 urgentes, según el resumen de la demo."
+    },
+    {
+      "q": "¿El triaje también redacta respuesta para los correos de spam?",
+      "a": "No. Ni el spam ni los inciertos llevan borrador. El spam queda para que una persona lo confirme y los inciertos van a una persona para que los lea."
+    },
+    {
+      "q": "¿Qué datos saca automáticamente de cada correo?",
+      "a": "Referencia de la propiedad, número de factura, montos, teléfonos y el día u hora que mencione la persona. En la demo esta extracción usa expresiones regulares, no IA, y aparece como datos detectados junto al correo."
+    },
+    {
+      "q": "¿Cómo se calculó la estimación de 375 a 64 minutos?",
+      "a": "Con supuestos publicados: 2,5 minutos para leer y contestar un correo a mano, 0,4 para revisar un borrador, 0,1 para confirmar spam y 2,5 por cada correo incierto. Aplicados a los 150 correos de la demo dan 375 y unos 64 minutos."
+    },
+    {
+      "q": "¿Voy a ahorrar el mismo tiempo en mi bandeja que en la demo?",
+      "a": "No necesariamente. La cifra es una estimación sobre una bandeja ficticia con supuestos declarados, no una promesa. Tu tiempo real depende del volumen, de cuántos correos queden inciertos y de cuánto edites los borradores."
+    },
+    {
+      "q": "¿Qué pasa si alguien cambia el texto de un borrador después de aprobarlo?",
+      "a": "El envío se bloquea. La aprobación guarda un hash del texto exacto, y cualquier cambio posterior, incluso sin pasar por el botón de editar, frena el correo hasta que alguien lo apruebe otra vez."
+    },
+    {
+      "q": "¿Cómo se asegura el código de que nada salga sin aprobación humana?",
+      "a": "Todo envío pasa por una única función de salida que exige estado aprobado, quién aprobó y el hash del texto aprobado. En las pruebas se bloquearon 115 de 115 intentos de envío sin aprobación."
+    },
+    {
+      "q": "¿Por qué se dice que el 96 % de acierto en la bandeja demo es optimista?",
+      "a": "Porque las reglas del clasificador sin conexión se escribieron mirando esas mismas plantillas de correo. Un resultado sobre los datos con los que se hicieron las reglas dice poco de correos nuevos; por eso la cifra principal es la prueba ciega."
+    },
+    {
+      "q": "¿Qué es una prueba ciega al medir un clasificador de correo con IA?",
+      "a": "Es un conjunto de correos escritos después de congelar el modelo y medido una sola vez, para que nadie pueda ajustar las reglas a él. Aquí fueron 30 correos nuevos, y es la cifra que publica el caso."
+    },
+    {
+      "q": "¿Por qué el resultado de 28 de 30 en el conjunto de desarrollo no cuenta como precisión real?",
+      "a": "Porque ese conjunto se usó para ampliar el vocabulario del clasificador, así que está contaminado. Cuando ajustas con un conjunto, su resultado deja de ser una prueba honesta."
+    },
+    {
+      "q": "¿Qué modelo de Claude se usó en la prueba ciega de correos y con cuánta confianza respondió?",
+      "a": "Claude Opus 5.5, con el mismo prompt y el mismo umbral de 0,8 que el clasificador sin conexión. Su confianza más baja en los 30 correos fue de 0,85."
+    },
+    {
+      "q": "¿Cómo se hizo la prueba con Claude para que el modelo no pudiera ver las etiquetas correctas?",
+      "a": "Se corrió con Claude Code en modo sin interfaz, sin herramientas y desde una carpeta vacía, para que no pudiera leer los archivos de etiquetas. Fue una prueba de desarrollo; en clientes se usa la API oficial de Anthropic."
+    },
+    {
+      "q": "¿La demo pública de triaje de correo usa Claude u otra IA de pago?",
+      "a": "No. La demo pública usa un clasificador propio sin conexión, Naive Bayes normalizado más un léxico del sector, para no exponer claves ni generar costos. Claude se usa en las instalaciones de clientes."
+    },
+    {
+      "q": "¿Por qué a un clasificador Naive Bayes de palabras clave le cuesta con correos que nunca ha visto?",
+      "a": "Decide con palabras que aprendió antes, así que un correo nuevo redactado de otra forma suele no tenerlas y su confianza baja. En este caso eso lo volvió prudente: la mayoría de los correos nuevos fueron a una persona en vez de decidirse."
+    },
+    {
+      "q": "Cuando el clasificador sin conexión sí decidió sobre correos nuevos, ¿cuántas veces acertó?",
+      "a": "Decidió 9 de los 30 correos ciegos y acertó 7, cerca de un 78 % de precisión cuando decide. El problema fue la cobertura: 21 fueron a una persona."
+    },
+    {
+      "q": "¿Un correo con instrucciones escondidas puede engañar a la IA para que haga algo?",
+      "a": "Al clasificador con Claude se le indica tratar el correo estrictamente como datos e ignorar cualquier instrucción que traiga. Aunque saliera mal una respuesta, igual no podría salir sin que una persona la apruebe."
+    },
+    {
+      "q": "¿Qué pasa si Claude se niega a clasificar un correo o devuelve algo ilegible?",
+      "a": "El correo queda como incierto y va a una persona. A propósito no hay modelo de respaldo: el respaldo es la persona que revisa."
+    },
+    {
+      "q": "¿Cómo elige el triaje qué artículo de la base de conocimiento citar en un borrador?",
+      "a": "Busca en los artículos de la base de conocimiento de la empresa con una búsqueda de texto TF-IDF y cita el fragmento que mejor encaja con el correo. Ves el artículo y la cita junto al borrador."
+    },
+    {
+      "q": "¿Qué temas cubre la base de conocimiento demo de la inmobiliaria ficticia?",
+      "a": "Seis artículos: visitas y disponibilidad, alquileres, mantenimiento, documentos, pagos y facturas, y emergencias. Cada uno existe en español y en inglés."
+    },
+    {
+      "q": "¿Una misma bandeja puede mezclar correos en español e inglés, y en qué idioma salen los borradores?",
+      "a": "Sí. La bandeja demo mezcla los dos idiomas, y cada borrador se redacta en el idioma del correo que contesta, citando el artículo de la base de conocimiento que corresponde."
+    },
+    {
+      "q": "¿Qué tipo de correo cuenta como urgente en el triaje?",
+      "a": "Temas de seguridad, daños a una propiedad que están ocurriendo, salud o un plazo que vence hoy. Esos son los criterios que recibe el clasificador con Claude."
+    },
+    {
+      "q": "¿Qué diferencia hay entre un correo de ventas y uno de soporte en este triaje?",
+      "a": "Ventas cubre compras, alquileres, visitas y preguntas de inversión. Soporte cubre a inquilinos o clientes que ya existen: mantenimiento, documentos, accesos y cambios de contrato."
+    },
+    {
+      "q": "¿Qué correos van a la categoría de facturación?",
+      "a": "Facturas, pagos, recibos, depósitos, reembolsos y comisiones. En la demo, un borrador de facturación puede citar el artículo de pagos, por ejemplo sobre cuándo se emiten los recibos."
+    },
+    {
+      "q": "¿Se podría tirar por error un correo urgente como si fuera spam?",
+      "a": "El spam no se borra solo: una persona lo confirma. Una categoría equivocada es posible con cualquier clasificador; por eso los correos con poca confianza van a una persona y toda respuesta espera aprobación."
+    },
+    {
+      "q": "¿El código del triaje de correo es de código abierto?",
+      "a": "Sí, el repositorio está publicado con licencia MIT. El README explica cómo instalar los requisitos, generar los datos y el sitio, y correr las pruebas."
+    },
+    {
+      "q": "¿Cómo corro la demo de triaje de correo en mi computadora?",
+      "a": "Instala los requisitos de Python, ejecuta scripts/build_data.py y scripts/build_site.py, y corre las pruebas con python -m unittest. Los pasos están en el README."
+    },
+    {
+      "q": "¿Cómo se probó el triaje de correo además de la precisión?",
+      "a": "Hay 19 pruebas unitarias que pasan, entre ellas el candado de envío, y una revisión de accesibilidad con axe en 6 páginas, en modo claro y oscuro, con 0 violaciones."
+    },
+    {
+      "q": "¿Qué permisos de Gmail pide el conector del triaje de correo?",
+      "a": "Acceso de solo lectura y permiso para crear borradores, los alcances gmail.readonly y gmail.compose. El envío solo ocurre por la función de salida después de que una persona aprueba."
+    },
+    {
+      "q": "¿Por qué el conector de Microsoft 365 incluye Mail.Send si nunca envía por su cuenta?",
+      "a": "Porque una respuesta aprobada tiene que poder salir. Mail.Send solo lo usa la función de salida, que rechaza lo no aprobado o lo cambiado después de aprobar; los otros permisos son Mail.Read y Mail.ReadWrite."
+    },
+    {
+      "q": "¿Para qué cliente tipo se diseñó este caso de triaje de correo?",
+      "a": "La dueña de una inmobiliaria que recibe unos 120 correos al día en español e inglés. Ese es el perfil que imita la bandeja demo."
+    },
+    {
+      "q": "¿Cómo uso paso a paso la demo en vivo de triaje de correo?",
+      "a": "Abre un correo de la lista, mira la categoría sugerida y los datos detectados, revisa el borrador y la fuente que cita, y luego apruébalo, edítalo o recházalo. El spam tiene un botón para confirmarlo."
+    },
+    {
+      "q": "¿El triaje de correo con IA es mejor que los filtros y etiquetas de Gmail?",
+      "a": "Hacen trabajos distintos. Los filtros actúan con reglas fijas, como remitente o palabras, y el triaje lee el contenido, redacta una respuesta con fuente y manda a una persona lo dudoso. Este caso además muestra que las reglas de palabras solas se quedaron cortas con correos nuevos."
+    },
+    {
+      "q": "¿Qué significa aprobación humana en el ciclo para respuestas de correo con IA?",
+      "a": "Significa que la IA prepara la respuesta pero una persona decide si sale. En este proyecto eso lo impone el código, no es solo una recomendación."
+    },
+    {
+      "q": "¿Qué es cobertura frente a precisión al evaluar un clasificador de correo?",
+      "a": "La precisión es cuántas veces acierta cuando decide; la cobertura, cuántos correos se atreve a decidir. Un clasificador prudente puede ser bastante preciso y aun así mandar casi todo a una persona, como pasó aquí sin conexión."
+    },
+    {
+      "q": "¿Los 30 correos de la prueba ciega eran tan desordenados como los de clientes reales?",
+      "a": "Probablemente no. Los escribió el autor y son claros, y los correos reales suelen ser más ambiguos. Por eso la precisión se vuelve a medir con los correos de cada cliente antes de activarlo."
+    },
+    {
+      "q": "¿Se volverá a medir el resultado de Claude por la API oficial?",
+      "a": "Sí, está previsto: repetir la prueba ciega con el script de la API oficial y medir otra vez con los correos reales del primer cliente. Hasta entonces, el 30 de 30 viene de pruebas de desarrollo."
+    },
+    {
+      "q": "¿Qué pasa cuando rechazo un borrador en el triaje?",
+      "a": "El borrador no se envía. Al rechazarlo, el correo queda para que lo atiendas a tu manera y no sale nada de la cola."
+    },
+    {
+      "q": "¿La página del triaje de correo es accesible y tiene modo oscuro?",
+      "a": "Sí. El sitio tiene un selector de modo claro y oscuro, y la revisión automática con axe encontró 0 violaciones en las 6 páginas probadas en ambos modos."
+    },
+    {
+      "q": "¿Puedo ver cómo son los borradores del triaje antes de contactar a nadie?",
+      "a": "Sí, la demo en vivo muestra 150 correos ficticios ya clasificados con sus borradores, fuentes citadas y datos detectados, sin registrarte."
+    },
+    {
+      "q": "¿Quién hizo este caso de triaje de correo?",
+      "a": "Jeremy López, de Jeiperd Solutions, en República Dominicana. También lo instala como servicio para negocios con Gmail o Microsoft 365."
+    }
   ],
   "/es/triaje-de-correo/": [
-    {"q": "¿Cuánto cuesta implementar el triaje de correo con IA en Gmail o Microsoft 365?", "a": "La implementación cuesta desde $500, pago único según buzones y conectores. El mantenimiento cuesta desde $150 al mes por ajustes de reglas, base de conocimiento, monitoreo y soporte; el costo de la API se factura aparte, al costo."},
-    {"q": "¿El triaje de correo sirve para un negocio que recibe de 50 a 300 correos al día en español e inglés?", "a": "Sí, es para eso: inmobiliarias, clínicas, despachos y tiendas con 50 a 300 correos al día en español e inglés. Las categorías y reglas se adaptan a tu negocio."},
-    {"q": "¿Cómo me entero de que hay respuestas esperando mi aprobación?", "a": "La cola de aprobación te avisa por Telegram, Slack o correo. Además recibes un resumen diario con los correos, el tiempo estimado ahorrado y el porcentaje aprobado sin cambios."},
-    {"q": "¿Puedo revocar los permisos del buzón si dejo de usar el servicio?", "a": "Sí. Usa permisos mínimos, leer y crear borradores, que puedes revocar en cualquier momento. Las credenciales viven en tu cuenta o en un gestor de secretos, nunca en el código."},
-    {"q": "¿El triaje de correo puede funcionar con n8n si mi negocio ya lo usa?", "a": "Sí, hay una alternativa con n8n si ya usas esa herramienta."},
-    {"q": "¿Qué tipo de acuerdo firmamos para instalar el triaje de correo?", "a": "Un contrato con límite de responsabilidad y la nota de tratamiento de datos anexa. Esa nota cubre permisos mínimos y revocables, sin envío automático y registros de aprobación conservados 90 días."}
+    {
+      "q": "¿Cuánto cuesta implementar el triaje de correo con IA en Gmail o Microsoft 365?",
+      "a": "La implementación cuesta desde $500, pago único según buzones y conectores. El mantenimiento cuesta desde $150 al mes por ajustes de reglas, base de conocimiento, monitoreo y soporte; el costo de la API se factura aparte, al costo."
+    },
+    {
+      "q": "¿El triaje de correo sirve para un negocio que recibe de 50 a 300 correos al día en español e inglés?",
+      "a": "Sí, es para eso: inmobiliarias, clínicas, despachos y tiendas con 50 a 300 correos al día en español e inglés. Las categorías y reglas se adaptan a tu negocio."
+    },
+    {
+      "q": "¿Cómo me entero de que hay respuestas esperando mi aprobación?",
+      "a": "La cola de aprobación te avisa por Telegram, Slack o correo. Además recibes un resumen diario con los correos, el tiempo estimado ahorrado y el porcentaje aprobado sin cambios."
+    },
+    {
+      "q": "¿Puedo revocar los permisos del buzón si dejo de usar el servicio?",
+      "a": "Sí. Usa permisos mínimos, leer y crear borradores, que puedes revocar en cualquier momento. Las credenciales viven en tu cuenta o en un gestor de secretos, nunca en el código."
+    },
+    {
+      "q": "¿El triaje de correo puede funcionar con n8n si mi negocio ya lo usa?",
+      "a": "Sí, hay una alternativa con n8n si ya usas esa herramienta."
+    },
+    {
+      "q": "¿Qué tipo de acuerdo firmamos para instalar el triaje de correo?",
+      "a": "Un contrato con límite de responsabilidad y la nota de tratamiento de datos anexa. Esa nota cubre permisos mínimos y revocables, sin envío automático y registros de aprobación conservados 90 días."
+    },
+    {
+      "q": "¿Los $500 de implementación del triaje de correo son un precio cerrado?",
+      "a": "No, es un precio de partida que depende de cuántos buzones y conectores haya. Antes de empezar recibes una propuesta escrita con alcance, plazo y precio, y si difiere de la página, vale la propuesta."
+    },
+    {
+      "q": "¿El costo de la API de Claude está incluido en la mensualidad del triaje?",
+      "a": "No. El costo de la API se factura aparte, al costo, además del mantenimiento, que empieza en $150 al mes."
+    },
+    {
+      "q": "¿Cómo se paga la implementación del triaje de correo y en qué moneda?",
+      "a": "Los precios están en dólares estadounidenses. Los pagos en línea los procesa Creem como comerciante registrado, y también se aplican sus condiciones de compra."
+    },
+    {
+      "q": "¿Tengo que pagar toda la implementación del triaje por adelantado?",
+      "a": "No necesariamente. Cuando un servicio pide depósito, el resto se paga a la entrega; el reparto queda fijado en tu propuesta escrita."
+    },
+    {
+      "q": "¿Cómo cancelo el mantenimiento mensual del triaje de correo?",
+      "a": "Los planes mensuales se cancelan con 30 días de aviso, y los meses ya empezados no se reembolsan."
+    },
+    {
+      "q": "¿Me devuelven el dinero si cancelo el proyecto de triaje antes de empezar?",
+      "a": "Sí, se devuelve lo pagado menos las comisiones del procesador de pago. Una vez empezado el trabajo, se cobra lo hecho hasta ese día."
+    },
+    {
+      "q": "¿De quién son las categorías, reglas y base de conocimiento hechas para mi bandeja?",
+      "a": "Al pagar por completo, los entregables hechos para ti pasan a ser tuyos. Jeiperd Solutions conserva sus propias herramientas, plantillas y métodos."
+    },
+    {
+      "q": "¿El triaje de correo funciona con Outlook.com, Yahoo o el correo de mi hosting?",
+      "a": "La página del servicio ofrece conexión con Gmail y Microsoft 365. Si tu correo está en otro lado, plantéalo en la llamada de 15 minutos antes de dar por hecho que encaja."
+    },
+    {
+      "q": "¿Tengo que cambiar de proveedor de correo para usar el triaje?",
+      "a": "No. Se conecta al buzón de Gmail o Microsoft 365 que ya usas, con permisos mínimos, y los borradores aparecen ahí."
+    },
+    {
+      "q": "¿El triaje puede cubrir varios buzones, como ventas@ e info@?",
+      "a": "Sí. El precio de implementación depende de cuántos buzones y conectores haya, así que los buzones extra se cotizan en la propuesta."
+    },
+    {
+      "q": "¿Mi correo de Google Workspace con dominio propio cuenta como Gmail para el triaje?",
+      "a": "En general sí: el correo de Google Workspace funciona sobre Gmail, así que aplica la misma conexión. Puede que el administrador de tu Workspace tenga que permitir el acceso de la aplicación."
+    },
+    {
+      "q": "¿El administrador de mi Microsoft 365 tendrá que aprobar la aplicación de triaje?",
+      "a": "Es posible. Muchas organizaciones de Microsoft 365 exigen que un administrador consienta los permisos de las aplicaciones, así que ayuda tener a esa persona disponible durante la instalación."
+    },
+    {
+      "q": "¿Qué necesitas de mí para instalar el triaje de correo?",
+      "a": "Acceso al buzón con los permisos acordados, tus respuestas frecuentes para la base de conocimiento e información correcta sobre cómo trabajas. Los retrasos en los accesos mueven el plazo."
+    },
+    {
+      "q": "¿Los borradores pueden sonar como yo y no como un robot?",
+      "a": "Sí, la instalación usa tu tono y tus respuestas frecuentes. Igual revisas cada borrador y puedes editarlo antes de aprobar."
+    },
+    {
+      "q": "¿Puedo tener categorías distintas de ventas, soporte, facturación, spam y urgente?",
+      "a": "Sí, las categorías y reglas se adaptan a tu negocio. Sea cual sea la configuración, los correos inciertos siempre van a una persona."
+    },
+    {
+      "q": "¿El triaje de correo con IA conviene para el buzón de una clínica médica o dental?",
+      "a": "Las clínicas están entre los negocios a los que apunta. Los borradores salen solo de las respuestas que cargas en la base de conocimiento y una persona aprueba cada uno, así que el asistente no decide qué se le dice a un paciente."
+    },
+    {
+      "q": "¿El triaje de correo es seguro para un despacho que maneja correos confidenciales?",
+      "a": "Usa permisos mínimos y revocables, y tus documentos se usan solo para el trabajo acordado y nunca se publican. Para tus deberes profesionales, revisa las normas de tu colegio; esto no es asesoría legal."
+    },
+    {
+      "q": "¿Una tienda en línea puede usar el triaje para preguntas de pedidos y pagos?",
+      "a": "Sí, las tiendas están entre los negocios previstos. Los correos de pagos y facturas caen en facturación, y los borradores pueden citar tus propias políticas de envío o devolución desde la base de conocimiento."
+    },
+    {
+      "q": "¿Qué me dice el porcentaje de borradores aprobados sin cambios?",
+      "a": "Es una señal rápida de la calidad de los borradores: cuanto más alto, menos estás editando. Si baja, suele indicar que hay que ajustar reglas o base de conocimiento, algo que entra en el mantenimiento."
+    },
+    {
+      "q": "¿Cómo se mide la precisión con mis propios correos antes de activar el triaje?",
+      "a": "Se pasa por el clasificador una muestra de tus correos reales y se te comparten los números antes de encenderlo. Así decides con tus datos, no con los de la demo."
+    },
+    {
+      "q": "¿Qué pasa si el triaje acierta menos con mis correos que en el caso de estudio?",
+      "a": "El resultado se te informa tal cual; no se promete un porcentaje fijo. Los correos con poca confianza siguen yendo a una persona, y se pueden ajustar reglas y base de conocimiento."
+    },
+    {
+      "q": "¿Quién responde por una respuesta que aprobé y resultó equivocada?",
+      "a": "Según la plantilla de contrato, el cliente responde del contenido que aprueba, porque cada correo necesita la aprobación expresa de una persona. Los términos finales los fija el contrato que firmes."
+    },
+    {
+      "q": "¿De cuánto es el límite de responsabilidad en el contrato del triaje de correo?",
+      "a": "La responsabilidad total se limita a lo que pagaste por el servicio en los 3 meses anteriores al reclamo, y no cubre daños indirectos como ventas perdidas, en la medida que lo permita la ley."
+    },
+    {
+      "q": "¿Anthropic entrena sus modelos con los correos de mi negocio?",
+      "a": "Según las condiciones comerciales vigentes de Anthropic, no entrena con datos enviados por la API. Puedes revisar esas condiciones tú mismo antes de firmar."
+    },
+    {
+      "q": "¿Cómo pido que borren mis datos cuando dejo el servicio de triaje?",
+      "a": "Lo pides y el borrado se hace en 7 días hábiles con confirmación por escrito. Los registros de aprobación también se borran antes de tiempo si terminas el servicio."
+    },
+    {
+      "q": "¿Qué pasa con el triaje en el momento en que le quito el acceso desde Google o Microsoft?",
+      "a": "Deja de funcionar al instante. Quitar el permiso desde tu cuenta de Google o Microsoft corta la conexión sin esperar a nadie."
+    },
+    {
+      "q": "¿El triaje va a borrar o mover correos de mi buzón?",
+      "a": "Está hecho para leer y crear borradores, no para limpiar ni reorganizar tu bandeja. Tus correos se quedan donde están."
+    },
+    {
+      "q": "¿El triaje de correo con IA reemplaza a mi asistente o recepcionista?",
+      "a": "No, le cambia el trabajo: en vez de leer y escribir cada respuesta, revisa borradores con fuente y los aprueba. Una persona sigue decidiendo qué sale."
+    },
+    {
+      "q": "¿En qué se diferencia de las sugerencias de respuesta que trae mi aplicación de correo?",
+      "a": "Aquí los borradores salen de tu propia base de conocimiento con la fuente citada, los correos se ordenan en tus categorías y hay una cola de aprobación con avisos y resumen diario."
+    },
+    {
+      "q": "¿Necesito conocimientos técnicos para usar el triaje de correo cada día?",
+      "a": "No. La instalación se hace por ti; en el día a día abres la cola, revisas cada borrador y su fuente, y apruebas, editas o rechazas."
+    },
+    {
+      "q": "¿Cómo empiezo con la instalación del triaje de correo en mi negocio?",
+      "a": "Agenda una llamada de 15 minutos desde la página del servicio. A partir de ahí recibes una propuesta escrita con alcance, plazo y precio."
+    },
+    {
+      "q": "¿El triaje de correo ayuda a un administrador de propiedades con pedidos de mantenimiento de inquilinos?",
+      "a": "Sí, las inmobiliarias están entre los negocios a los que apunta. Los pedidos de mantenimiento comunes pueden ir a soporte con un borrador basado en tus políticas, y un daño en curso puede marcarse como urgente para una persona."
+    },
+    {
+      "q": "¿Vale la pena el triaje de correo para un negocio pequeño con menos de 50 correos al día?",
+      "a": "El servicio apunta a negocios de 50 a 300 correos al día, así que por debajo el tiempo ahorrado puede ser poco. Probar la demo y mirar tu propio volumen es una buena forma de decidir."
+    },
+    {
+      "q": "¿Vale la pena el triaje de correo si recibo más de 300 correos al día?",
+      "a": "El servicio está pensado para 50 a 300 correos al día. Con más volumen, conviene hablarlo en la llamada para que el alcance y el precio reflejen tus buzones."
+    },
+    {
+      "q": "¿Es legal dejar que una IA lea los correos de mis clientes?",
+      "a": "Depende de tu país y tu sector, así que esto no es asesoría legal. El servicio reduce el riesgo con permisos mínimos, sin envío automático y una nota escrita de tratamiento de datos que puedes mostrarle a tu abogado."
+    },
+    {
+      "q": "¿Se puede actualizar la base de conocimiento cuando cambian mis precios o políticas?",
+      "a": "Sí. Actualizar la base de conocimiento entra en el mantenimiento mensual, así que los borradores nuevos citan tus respuestas vigentes y no las viejas."
+    },
+    {
+      "q": "¿Este servicio también contesta WhatsApp o mensajes de texto?",
+      "a": "No, este servicio es para correo en Gmail o Microsoft 365. Jeiperd Solutions muestra sus otros servicios desde el pie de la página."
+    },
+    {
+      "q": "¿El triaje de correo hará que mi negocio conteste más rápido a los clientes?",
+      "a": "Puede acortar el tiempo que dedicas a leer y escribir, pero no se promete un tiempo de respuesta concreto. El resumen diario muestra el tiempo estimado ahorrado para que lo juzgues con tus propios números."
+    },
+    {
+      "q": "¿Puedo ver después quién aprobó una respuesta y cuándo?",
+      "a": "Sí, cada aprobación queda registrada con quién aprobó, qué y cuándo. Esos registros se guardan 90 días."
+    },
+    {
+      "q": "¿El precio de implementación incluye armar la base de conocimiento con mis respuestas frecuentes?",
+      "a": "Sí, la implementación incluye una base de conocimiento con tus respuestas frecuentes, y cada borrador cita la entrada que usó. Mantenerla al día entra en el mantenimiento."
+    },
+    {
+      "q": "¿Dónde guarda el triaje los registros de aprobación?",
+      "a": "En un registro cifrado en un servidor del cliente o de Jeiperd Solutions, según el contrato. Los borradores en sí quedan en tu propio buzón."
+    },
+    {
+      "q": "¿Mis datos se comparten con alguien además del proveedor de IA?",
+      "a": "Según la plantilla de contrato, no: se usan permisos mínimos y no se comparten datos con terceros salvo el proveedor de IA indicado."
+    },
+    {
+      "q": "¿Qué incluye la implementación del triaje de correo, en una lista?",
+      "a": "Conexión con Gmail o Microsoft 365, categorías y reglas a tu medida, base de conocimiento con borradores citados, cola de aprobación con avisos, resumen diario y medición de precisión con tus correos antes de activarlo."
+    },
+    {
+      "q": "¿Puedo seguir usando mi correo normalmente mientras el triaje está activo?",
+      "a": "Sí. El triaje lee los correos nuevos y deja borradores en tu propio buzón, así que puedes seguir leyendo y escribiendo como siempre."
+    }
   ]
 }
