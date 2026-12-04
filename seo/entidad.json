@@ -1,0 +1,15 @@
+{
+ "nodos": [
+  {
+   "@type": "Service",
+   "name": "AI email triage with human approval: case",
+   "description": "Case study with demo data: sorts 150 emails, drafts cited replies and waits for approval. 115 of 115 unapproved sends blocked. Try the demo.",
+   "url": "https://pp16-triaje-correo.vercel.app/",
+   "serviceType": "AI email triage with human approval: case",
+   "areaServed": "Remote"
+  }
+ ],
+ "rutas": [
+  "/"
+ ]
+}
