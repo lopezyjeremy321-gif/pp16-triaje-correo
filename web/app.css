@@ -9,9 +9,9 @@
 
 /* ───────── Capa 1 · primitivos ───────── */
 :root {
-  --sand-50: #f6efe3;
-  --sand-0: #fffbf4;
-  --sand-100: #ece2d0;
+  --sand-50: #f4f5f7;
+  --sand-0: #ffffff;
+  --sand-100: #e8eaee;
   --line-300: #d4c6ad;
   --line-600: #7a6c56;
   --sea-950: #0b2a38;
@@ -179,7 +179,7 @@ h3 { font: 700 1.1rem/1.3 var(--font-sans); margin: 0 0 .4rem; }
 .metric .l { color: var(--fg-muted); margin-top: .35rem; font-size: .95rem; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 0; }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 1.2rem; }
-.honest { border-left: 6px solid var(--accent); background: var(--surface); padding: 1.1rem 1.3rem; border-radius: 0 14px 14px 0; }
+.honest { border: 1px solid var(--border-strong); background: var(--surface); padding: 1.1rem 1.3rem; border-radius: 14px; }
 table { width: 100%; border-collapse: collapse; background: var(--surface); }
 th, td { text-align: left; padding: .55rem .75rem; border-bottom: 1px solid var(--border); }
 th { font: 400 .78rem/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--fg-muted); background: var(--surface-2); }

@@ -44,8 +44,8 @@ def shell(lang, key, title, desc, body, extra_js=""):
 
 def case(lang):
     es = lang == "es"
-    h = (f'{S["emails"]} correos. <em>~{round(S["minutes_with_triage_estimate"])} minutos</em> de revisión. 0 enviados sin ti.' if es
-         else f'{S["emails"]} emails. <em>~{round(S["minutes_with_triage_estimate"])} minutes</em> of review. 0 sent without you.')
+    h = (f'Triaje de correo con IA y aprobación humana: caso con {S["emails"]} correos' if es
+         else f'AI email triage with human approval: a case study on {S["emails"]} emails')
     lede = ("Clasifica la bandeja, extrae los datos, redacta respuestas con citas a la base de conocimiento de la empresa y las deja en una cola de aprobación. Una persona aprueba, edita o rechaza. El código no permite enviar sin aprobación." if es
             else "It sorts the inbox, pulls out the key details, drafts replies that cite the company's own knowledge base, and parks them in an approval queue. A person approves, edits or rejects. The code does not allow sending without approval.")
     m = [(f"{SAFE['blocked']}/{SAFE['send_attempts_without_approval']}", "intentos de envío sin aprobación bloqueados" if es else "send attempts without approval blocked"),
@@ -56,10 +56,10 @@ def case(lang):
     metrics = "".join(f'<div class="metric"><div class="n">{a}</div><div class="l">{escape(b)}</div></div>' for a, b in m)
     honest = (f"<h2>Lo que medí, sin maquillaje</h2><p>En la bandeja demo, con validación por plantilla, el clasificador sin conexión acertó {CV['correct']} de {CV['n']} ({CV['accuracy']:.0%}). Pero escribí sus reglas viendo esos correos, así que es optimista. "
               f"En una prueba ciega con {B['n']} correos nuevos, escritos después de congelar el modelo, decidió bien {B['correct']}, mandó {B['to_human']} a una persona y se equivocó en {B['wrong']}. "
-              "Conclusión: un clasificador de palabras clave no basta para producción. En clientes uso Claude por API con la misma cola de aprobación, y mido la precisión con sus propios correos antes de activarlo. Lo que sí está garantizado por código y pruebas es que nada sale sin aprobación.</p>" if es else
+              "Conclusión: un clasificador de palabras clave no basta para producción. En clientes uso Claude por API con la misma cola de aprobación, y mido la precisión con sus propios correos antes de activarlo. Lo que sí aseguran el código y las pruebas es que nada sale sin aprobación.</p>" if es else
               f"<h2>What I measured, unvarnished</h2><p>On the demo inbox, with template-grouped validation, the offline classifier got {CV['correct']} of {CV['n']} right ({CV['accuracy']:.0%}). But I wrote its rules while looking at those emails, so that is optimistic. "
               f"On a blind test of {B['n']} new emails written after freezing the model, it decided {B['correct']} correctly, sent {B['to_human']} to a person and got {B['wrong']} wrong. "
-              "Conclusion: a keyword classifier is not enough for production. For clients I use Claude via API behind the same approval queue, and measure accuracy on their own emails before go-live. What is guaranteed by code and tests is that nothing goes out without approval.</p>")
+              "Conclusion: a keyword classifier is not enough for production. For clients I use Claude via API behind the same approval queue, and measure accuracy on their own emails before go-live. What the code and tests do enforce is that nothing goes out without approval.</p>")
     if CLAUDE:
         honest += (f"<p><strong>Con Claude</strong> (misma prueba ciega, mismo umbral de 0,8): {CLAUDE['correct']} correctos, {CLAUDE['to_human']} a una persona y {CLAUDE['wrong']} errores. "
                    "Medido en pruebas de desarrollo; con cada cliente se vuelve a medir con sus propios correos.</p>" if es else
@@ -70,12 +70,12 @@ def case(lang):
              [("Reads", "Gmail or Microsoft 365 with minimal permissions: read and create drafts."), ("Sorts and extracts", "Sales, support, billing, spam, urgent; when unsure, \"uncertain\" and it goes to a person."),
               ("Drafts with citations", "Each draft cites the knowledge-base article it used."), ("Waits for you", "Approve, edit or reject. Editing requires approving again.")])
     cards = "".join(f'<li class="card"><h3>{escape(a)}</h3><p>{escape(b)}</p></li>' for a, b in steps)
-    body = (f'<div class="hero"><p class="kicker">{"Automatización con IA · caso de estudio · datos demo" if es else "AI automation · case study · demo data"}</p><h1>{h}</h1><p>{escape(lede)}</p>'
+    body = (f'<div class="hero"><h1>{h}</h1><p>{escape(lede)}</p>'
             f'<div class="actions"><a class="btn" href="{PATHS["demo"][lang]}">{"Probar la demo" if es else "Try the live demo"}</a><a class="btn ghost" href="{PATHS["service"][lang]}">{"Ver el servicio" if es else "See the service"}</a></div></div>'
             f'<div class="metrics" role="group" aria-label="{"Resultados" if es else "Results"}">{metrics}</div>'
             f'<section aria-labelledby="how"><h2 id="how">{"Cómo funciona" if es else "How it works"}</h2><ul class="cards">{cards}</ul></section>'
             f'<section aria-labelledby="hon"><div class="honest">{honest.replace("<h2>", "<h2 id=\"hon\">", 1)}</div></section>'
-            f'<section aria-labelledby="cta"><h2 id="cta">{"¿120 correos al día?" if es else "120 emails a day?"}</h2><p>{"Lo instalo en tu Gmail o Microsoft 365, con tu tono y tus respuestas frecuentes." if es else "I set it up on your Gmail or Microsoft 365, with your tone and your usual answers."}</p><p><a class="btn" href="{CAL}">{"Agenda 15 minutos" if es else "Book 15 minutes"}</a></p></section>')
+            f'<section aria-labelledby="cta"><h2 id="cta">{"¿120 correos al día?" if es else "120 emails a day?"}</h2><p>{"Lo instalo en tu Gmail o Microsoft 365, con tu tono y tus respuestas frecuentes." if es else "I set it up on your Gmail or Microsoft 365, with your tone and your usual answers."}</p><p><a class="btn ghost" href="{CAL}">{"Agenda 15 minutos" if es else "Book 15 minutes"}</a></p></section>')
     title = "Triaje de correo con aprobación humana · caso de estudio" if es else "Email triage with human approval · case study"
     desc = "Clasifica, redacta con citas y espera tu aprobación. 0 envíos sin aprobación, medido." if es else "Sorts, drafts with citations and waits for your approval. 0 sends without approval, measured."
     return shell(lang, "case", title, desc, body)
@@ -84,8 +84,8 @@ def case(lang):
 def demo(lang):
     es = lang == "es"
     src = "../../data/inbox.json" if es else "../data/inbox.json"
-    intro = ("<h1>Bandeja de Puerto Plata Realty (demo)</h1><p>150 correos ficticios en español e inglés ya clasificados. Abre uno, revisa el borrador y su fuente, y decide. <strong>Nada se envía</strong>: no hay servidor de correo y tu revisión solo se guarda en este navegador.</p>" if es else
-             "<h1>Puerto Plata Realty inbox (demo)</h1><p>150 fictional emails in Spanish and English, already sorted. Open one, check the draft and its source, and decide. <strong>Nothing is sent</strong>: there is no mail server and your review is only stored in this browser.</p>")
+    intro = ("<h1>Demo de triaje de correo: bandeja de Puerto Plata Realty</h1><p>150 correos ficticios en español e inglés ya clasificados. Abre uno, revisa el borrador y su fuente, y decide. <strong>Nada se envía</strong>: no hay servidor de correo y tu revisión solo se guarda en este navegador.</p>" if es else
+             "<h1>Email triage demo: Puerto Plata Realty inbox</h1><p>150 fictional emails in Spanish and English, already sorted. Open one, check the draft and its source, and decide. <strong>Nothing is sent</strong>: there is no mail server and your review is only stored in this browser.</p>")
     body = f'<div class="hero slim">{intro}</div><div id="app" data-src="{src}"><p class="empty">{"Cargando…" if es else "Loading…"}</p></div>'
     r = rel(PATHS["demo"][lang])
     return shell(lang, "demo", "Demo: triaje de correo" if es else "Demo: email triage", "Bandeja demo con borradores y aprobación." if es else "Demo inbox with drafts and approval.", body, f'<script src="{r}app.js" defer></script>')
@@ -109,8 +109,8 @@ def service(lang):
             ("How long does it take?", "One to two weeks: connection, rules and knowledge base, measurement on your emails, and a week in parallel before daily use.")])
     lis = "".join(f"<li>{escape(x)}</li>" for x in inc)
     faqs = "".join(f"<details><summary>{escape(q)}</summary><p>{escape(a)}</p></details>" for q, a in faq)
-    body = (f'<div class="hero"><p class="kicker">{"Servicio" if es else "Service"}</p><h1>{"Tu bandeja, <em>ordenada</em> cada mañana. Tú solo apruebas." if es else "Your inbox, <em>sorted</em> every morning. You just approve."}</h1>'
-            f'<p>{"Para negocios que reciben 50–300 correos al día en español e inglés: inmobiliarias, clínicas, despachos, tiendas." if es else "For businesses that get 50–300 emails a day in English and Spanish: real estate, clinics, law offices, shops."}</p>'
+    body = (f'<div class="hero"><h1>{"Triaje de correo con IA y aprobación humana para negocios" if es else "AI email triage with human approval for small businesses"}</h1>'
+            f'<p>{"Tu bandeja ordenada cada mañana, y tú solo apruebas. Para negocios que reciben 50–300 correos al día en español e inglés: inmobiliarias, clínicas, despachos, tiendas." if es else "Your inbox sorted every morning, and you just approve. For businesses that get 50–300 emails a day in English and Spanish: real estate, clinics, law offices, shops."}</p>'
             f'<div class="actions"><a class="btn" href="{CAL}">{"Agenda 15 minutos" if es else "Book 15 minutes"}</a><a class="btn ghost" href="{PATHS["demo"][lang]}">{"Probar la demo" if es else "Try the demo"}</a></div></div>'
             f'<section aria-labelledby="inc"><h2 id="inc">{"Qué incluye" if es else "What is included"}</h2><ul>{lis}</ul></section>'
             f'<section aria-labelledby="pr"><h2 id="pr">{"Precio" if es else "Pricing"}</h2><ul class="cards"><li class="card"><h3>{"Implementación" if es else "Setup"}</h3><p class="price">{"desde" if es else "from"} $500</p><p>{"Pago único según buzones y conectores." if es else "One-time, depends on mailboxes and connectors."}</p></li>'

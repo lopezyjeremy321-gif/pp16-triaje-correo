@@ -1,14 +1,14 @@
-# Email triage with human approval: AI case study
+# AI email triage with human approval: case
 
-> Case study with demo data: it sorts 150 emails, drafts replies that cite a knowledge base and waits for approval. 115 of 115 unapproved sends blocked.
+> Case study with demo data: sorts 150 emails, drafts cited replies and waits for approval. 115 of 115 unapproved sends blocked. Try the demo.
 
 ## Pages
-- [Email triage with human approval: AI case study](https://pp16-triaje-correo.vercel.app/): Case study with demo data: it sorts 150 emails, drafts replies that cite a knowledge base and waits for approval. 115 of 115 unapproved sends blocked.
-- [Email triage demo: drafts with human approval](https://pp16-triaje-correo.vercel.app/demo/): Try a demo inbox of 150 fictional emails in English and Spanish, already sorted. Open one, check the draft and its source, and decide. Nothing is sent.
-- [AI email triage with human approval: setup from $500](https://pp16-triaje-correo.vercel.app/email-triage/): Your Gmail or Microsoft 365 inbox sorted every morning, with drafts that cite your knowledge base and wait for your approval. Setup from $500 + $150/month.
-- [Triaje de correo con aprobación humana: caso de estudio](https://pp16-triaje-correo.vercel.app/es/): Caso de estudio con datos demo: clasifica 150 correos, redacta respuestas con citas y espera aprobación. 115 de 115 envíos sin aprobar bloqueados.
-- [Demo de triaje de correo con borradores y aprobación](https://pp16-triaje-correo.vercel.app/es/demo/): Prueba una bandeja demo con 150 correos ficticios en español e inglés ya clasificados. Abre uno, revisa el borrador y su fuente, y decide. Nada se envía.
-- [Triaje de correo con IA y aprobación humana, desde $500](https://pp16-triaje-correo.vercel.app/es/triaje-de-correo/): Tu bandeja de Gmail o Microsoft 365 ordenada cada mañana, con borradores que citan tu base de conocimiento y esperan tu aprobación. Desde $500 + $150/mes.
+- [AI email triage with human approval: case | Jeiperd](https://pp16-triaje-correo.vercel.app/): Case study with demo data: sorts 150 emails, drafts cited replies and waits for approval. 115 of 115 unapproved sends blocked. Try the demo.
+- [Email triage demo with human approval | Jeiperd](https://pp16-triaje-correo.vercel.app/demo/): Try a demo inbox of 150 fictional emails in English and Spanish, already sorted. Open one, check the draft and its source, and decide. Nothing is sent.
+- [AI email triage for small businesses | Jeiperd](https://pp16-triaje-correo.vercel.app/email-triage/): Your Gmail or Microsoft 365 inbox sorted every morning, with drafts that cite your knowledge base and wait for approval. From $500. Book 15 minutes.
+- [Triaje de correo con IA y aprobación: caso | Jeiperd](https://pp16-triaje-correo.vercel.app/es/): Caso con datos demo: clasifica 150 correos, redacta respuestas con citas y espera aprobación. 115 de 115 envíos sin aprobar bloqueados. Prueba la demo.
+- [Demo de triaje de correo con aprobación | Jeiperd](https://pp16-triaje-correo.vercel.app/es/demo/): Prueba una bandeja demo con 150 correos ficticios en español e inglés ya clasificados. Abre uno, revisa el borrador y su fuente, y decide. Nada se envía.
+- [Triaje de correo con IA para negocios | Jeiperd](https://pp16-triaje-correo.vercel.app/es/triaje-de-correo/): Tu bandeja de Gmail o Microsoft 365 ordenada cada mañana, con borradores que citan tu base y esperan tu aprobación. Desde $500. Agenda 15 minutos.
 
 ## About
 - Built and operated by Jeiperd Solutions (Jeremy López, Dominican Republic). All services and case studies: https://jeiperd-servicios.vercel.app/all-services/
